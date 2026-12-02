@@ -6,10 +6,43 @@ import "./Blog.css";
 
 const STORAGE_KEY = "thejaigroup_uploaded_blogs";
 const API_URL = import.meta.env.VITE_API_URL || "";
+const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB limit so Base64 payload fits inside MongoDB 16 MB doc limit
+
+function formatBytes(bytes) {
+  if (!bytes || bytes <= 0) return "";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function getFileExtension(fileName = "") {
+  const parts = fileName.split(".");
+  return parts.length > 1 ? parts.pop().toUpperCase() : "FILE";
+}
+
+function dataUrlToBlobUrl(dataUrl) {
+  if (!dataUrl || !dataUrl.startsWith("data:")) return dataUrl || "";
+  try {
+    const [header, base64] = dataUrl.split(",");
+    const mimeMatch = header.match(/data:(.*?);base64/);
+    const mimeType = mimeMatch ? mimeMatch[1] : "application/octet-stream";
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    const blob = new Blob([bytes], { type: mimeType });
+    return URL.createObjectURL(blob);
+  } catch (err) {
+    console.error("Failed to create Blob URL:", err);
+    return dataUrl;
+  }
+}
 
 export default function Blog() {
   const { t, locale } = useLanguage();
   const fileInputRef = useRef(null);
+  const attachmentInputRef = useRef(null);
   const jsonInputRef = useRef(null);
 
   // Load cached posts first, then hydrate from backend MongoDB Atlas
@@ -19,7 +52,6 @@ export default function Blog() {
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed)) {
-          // Filter out any previous dummy/example IDs so only genuine user uploads remain
           const exampleIds = new Set([
             "brazil-india-trade-corridor-2026",
             "cross-border-ma-latin-america",
@@ -59,16 +91,33 @@ export default function Blog() {
 
   // Filter & Search states
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedFormat, setSelectedFormat] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   // Modal states
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   const [activeModalTab, setActiveModalTab] = useState("write"); // 'write' | 'preview'
   const [selectedPostForReader, setSelectedPostForReader] = useState(null);
+  const [isPublishing, setIsPublishing] = useState(false);
+
+  // Blob URL for safe inline PDF viewing & opening
+  const activeAttachmentBlobUrl = useMemo(() => {
+    if (!selectedPostForReader?.attachment?.dataUrl) return "";
+    return dataUrlToBlobUrl(selectedPostForReader.attachment.dataUrl);
+  }, [selectedPostForReader]);
+
+  useEffect(() => {
+    return () => {
+      if (activeAttachmentBlobUrl && activeAttachmentBlobUrl.startsWith("blob:")) {
+        URL.revokeObjectURL(activeAttachmentBlobUrl);
+      }
+    };
+  }, [activeAttachmentBlobUrl]);
 
   // Form State for new blog upload
   const [formState, setFormState] = useState({
     title: "",
+    formatType: "post", // 'post' | 'pdf' | 'document'
     category: "Market Entry & Trade",
     author: "The Jai Group Advisory",
     authorRole: "Senior Practice Lead",
@@ -77,6 +126,7 @@ export default function Blog() {
     content: "",
     tags: "Market Entry, Brazil, India, Expansion",
     image: "",
+    attachment: null,
     isUserUploaded: true,
   });
 
@@ -102,6 +152,8 @@ export default function Blog() {
   // Filtered posts
   const filteredPosts = useMemo(() => {
     return posts.filter((post) => {
+      const postFormat = post.formatType || "post";
+      const matchesFormat = selectedFormat === "all" || postFormat === selectedFormat;
       const matchesCategory =
         selectedCategory === "all" || post.category.toLowerCase() === selectedCategory.toLowerCase();
       const q = searchQuery.toLowerCase().trim();
@@ -110,10 +162,11 @@ export default function Blog() {
         post.title.toLowerCase().includes(q) ||
         post.summary.toLowerCase().includes(q) ||
         post.author.toLowerCase().includes(q) ||
+        (post.attachment?.fileName && post.attachment.fileName.toLowerCase().includes(q)) ||
         (post.tags && post.tags.some((t) => t.toLowerCase().includes(q)));
-      return matchesCategory && matchesSearch;
+      return matchesFormat && matchesCategory && matchesSearch;
     });
-  }, [posts, selectedCategory, searchQuery]);
+  }, [posts, selectedFormat, selectedCategory, searchQuery]);
 
   // Handle local image file upload (converts to Base64)
   const handleImageFileUpload = (e) => {
@@ -133,29 +186,89 @@ export default function Blog() {
     reader.readAsDataURL(file);
   };
 
-  // Auto-calculate read time based on word count
+  // Handle PDF or Document file upload
+  const handleAttachmentFileUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > MAX_FILE_BYTES) {
+      alert("File exceeds the 10 MB upload limit. Please select a smaller file.");
+      e.target.value = "";
+      return;
+    }
+
+    const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+    if (formState.formatType === "pdf" && !isPdf) {
+      alert("Please select a valid .pdf file.");
+      e.target.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const dataUrl = event.target?.result || "";
+      const baseName = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ");
+      const ext = getFileExtension(file.name);
+
+      setFormState((prev) => ({
+        ...prev,
+        title: prev.title || baseName,
+        readTime: isPdf ? `${ext} · ${formatBytes(file.size)}` : `${ext} · ${formatBytes(file.size)}`,
+        attachment: {
+          fileName: file.name,
+          mimeType: file.type || (isPdf ? "application/pdf" : "application/octet-stream"),
+          fileSize: file.size,
+          dataUrl,
+        },
+      }));
+
+      // If it's a plain-text or markdown document, also read its text so it can preview inline
+      const lower = file.name.toLowerCase();
+      if (lower.endsWith(".txt") || lower.endsWith(".md") || lower.endsWith(".csv")) {
+        const textReader = new FileReader();
+        textReader.onload = (textEvt) => {
+          const textContent = textEvt.target?.result;
+          if (typeof textContent === "string" && textContent.trim()) {
+            setFormState((prev) => ({
+              ...prev,
+              content: prev.content || textContent,
+            }));
+          }
+        };
+        textReader.readAsText(file);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // Auto-calculate read time for written article posts
   useEffect(() => {
+    if (formState.formatType !== "post") return;
     const words = (formState.content || "").trim().split(/\s+/).filter(Boolean).length;
     const minutes = Math.max(1, Math.ceil(words / 200));
     setFormState((prev) => ({
       ...prev,
       readTime: `${minutes} min read`,
     }));
-  }, [formState.content]);
+  }, [formState.content, formState.formatType]);
 
-  // Handle Publish Blog Post
+  // Handle Publish Blog Post / PDF / Document
   const handlePublish = async (e) => {
     e.preventDefault();
     if (!formState.title.trim()) {
-      alert("Please enter a title for the blog post.");
+      alert("Please enter a title.");
       return;
     }
     if (!formState.summary.trim()) {
       alert("Please provide a brief executive summary.");
       return;
     }
-    if (!formState.content.trim()) {
-      alert("Please write the blog content.");
+    if (formState.formatType === "post" && !formState.content.trim()) {
+      alert("Please write the article content.");
+      return;
+    }
+    if ((formState.formatType === "pdf" || formState.formatType === "document") && !formState.attachment?.dataUrl) {
+      alert(`Please upload a ${formState.formatType === "pdf" ? "PDF" : "document"} file.`);
       return;
     }
 
@@ -168,6 +281,7 @@ export default function Blog() {
 
     const payload = {
       title: formState.title.trim(),
+      formatType: formState.formatType,
       category: formState.category.trim() || "Strategy & Advisory",
       author: formState.author.trim() || "The Jai Group Advisory",
       authorRole: formState.authorRole.trim() || "Senior Advisor",
@@ -178,7 +292,7 @@ export default function Blog() {
           .join("")
           .slice(0, 2)
           .toUpperCase() || "JG",
-      readTime: formState.readTime || "5 min read",
+      readTime: formState.readTime || (formState.formatType === "pdf" ? "PDF" : formState.formatType === "document" ? "Document" : "5 min read"),
       date: new Date().toLocaleDateString(locale === "pt" ? "pt-BR" : locale === "es" ? "es-ES" : "en-US", {
         year: "numeric",
         month: "long",
@@ -187,10 +301,12 @@ export default function Blog() {
       image: formState.image || "",
       summary: formState.summary.trim(),
       content: formState.content.trim(),
+      attachment: formState.attachment || null,
       tags: tagsArray,
       isUserUploaded: true,
     };
 
+    setIsPublishing(true);
     let savedPost = { ...payload, id: "post-" + Date.now() };
     try {
       const response = await fetch(`${API_URL}/api/blogs`, {
@@ -202,15 +318,17 @@ export default function Blog() {
         savedPost = await response.json();
       }
     } catch (err) {
-      console.warn("Saving blog locally; backend unavailable:", err);
+      console.warn("Saving locally; backend unavailable:", err);
+    } finally {
+      setIsPublishing(false);
     }
 
     const updated = [savedPost, ...posts];
     savePosts(updated);
 
-    // Reset and close
     setFormState({
       title: "",
+      formatType: "post",
       category: "Market Entry & Trade",
       author: "The Jai Group Advisory",
       authorRole: "Senior Practice Lead",
@@ -219,25 +337,28 @@ export default function Blog() {
       content: "",
       tags: "Market Entry, Brazil, India, Expansion",
       image: "",
+      attachment: null,
       isUserUploaded: true,
     });
     setIsUploadModalOpen(false);
     setActiveModalTab("write");
   };
 
-  // Export current form state or selected post as JSON
+  // Export current form state as JSON
   const handleExportJson = () => {
     const dataToExport = {
       title: formState.title || "The Jai Group Strategic Briefing",
+      formatType: formState.formatType,
       category: formState.category,
       author: formState.author,
       authorRole: formState.authorRole,
       readTime: formState.readTime,
       summary: formState.summary,
       content: formState.content,
+      attachment: formState.attachment,
       tags: formState.tags,
       date: new Date().toISOString(),
-      version: "1.0",
+      version: "1.1",
     };
     const blob = new Blob([JSON.stringify(dataToExport, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -259,6 +380,7 @@ export default function Blog() {
         setFormState((prev) => ({
           ...prev,
           title: json.title || prev.title,
+          formatType: ["post", "pdf", "document"].includes(json.formatType) ? json.formatType : prev.formatType,
           category: json.category || prev.category,
           author: json.author || prev.author,
           authorRole: json.authorRole || prev.authorRole,
@@ -267,6 +389,7 @@ export default function Blog() {
           tags: Array.isArray(json.tags) ? json.tags.join(", ") : json.tags || prev.tags,
           readTime: json.readTime || prev.readTime,
           image: json.image || prev.image,
+          attachment: json.attachment || prev.attachment,
         }));
         alert("Blog JSON imported successfully into form!");
       } catch (err) {
@@ -336,6 +459,18 @@ export default function Blog() {
     });
   };
 
+  const getFormatLabel = (formatType) => {
+    if (formatType === "pdf") return t("blog", "formatPdf", "PDF Report");
+    if (formatType === "document") return t("blog", "formatDocument", "Document");
+    return t("blog", "formatPost", "Article Post");
+  };
+
+  const getFormatIcon = (formatType) => {
+    if (formatType === "pdf") return "📄";
+    if (formatType === "document") return "📁";
+    return "📝";
+  };
+
   return (
     <ServiceLayout currentService="blog">
       <div className="blog-page">
@@ -390,23 +525,39 @@ export default function Blog() {
           </div>
         </section>
 
-        {/* Category Filter Pills (shown when categories exist) */}
-        {categories.length > 1 && (
+        {/* Format & Category Filter Pills (shown when posts exist) */}
+        {posts.length > 0 && (
           <div className="blog-filters-bar">
             <div className="blog-filters-content">
-              {categories.map((cat) => {
-                const isActive = selectedCategory.toLowerCase() === cat.toLowerCase();
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    className={`filter-pill ${isActive ? "active" : ""}`}
-                    onClick={() => setSelectedCategory(cat)}
-                  >
-                    {cat === "all" ? t("blog", "allCategories", "All Articles") : cat}
-                  </button>
-                );
-              })}
+              {["all", "post", "pdf", "document"].map((fmt) => (
+                <button
+                  key={`fmt-${fmt}`}
+                  type="button"
+                  className={`filter-pill ${selectedFormat === fmt ? "active" : ""}`}
+                  onClick={() => setSelectedFormat(fmt)}
+                >
+                  {fmt === "all" ? t("blog", "allFormats", "All Formats") : `${getFormatIcon(fmt)} ${getFormatLabel(fmt)}`}
+                </button>
+              ))}
+
+              {categories.length > 1 && (
+                <span style={{ width: "1px", height: "22px", background: "#dedcd5", flexShrink: 0 }} />
+              )}
+
+              {categories.length > 1 &&
+                categories.map((cat) => {
+                  const isActive = selectedCategory.toLowerCase() === cat.toLowerCase();
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      className={`filter-pill ${isActive ? "active" : ""}`}
+                      onClick={() => setSelectedCategory(cat)}
+                    >
+                      {cat === "all" ? t("blog", "allCategories", "All Articles") : cat}
+                    </button>
+                  );
+                })}
             </div>
           </div>
         )}
@@ -414,7 +565,6 @@ export default function Blog() {
         {/* Main Blog Grid */}
         <section className="blog-main-sec">
           {posts.length === 0 ? (
-            /* Clean Empty State ready for uploads */
             <div className="blog-empty-state">
               <div
                 style={{
@@ -437,10 +587,10 @@ export default function Blog() {
                 </svg>
               </div>
               <h3 style={{ fontSize: "22px", fontWeight: "700", color: "#1c1d22", marginBottom: "10px" }}>
-                No Articles Published Yet
+                No Publications Yet
               </h3>
-              <p style={{ fontSize: "15px", color: "#666", lineHeight: "1.6", maxWidth: "460px", margin: "0 auto 26px" }}>
-                The blog page is ready. Click the button below to upload and publish your first article, case study, or market intelligence briefing.
+              <p style={{ fontSize: "15px", color: "#666", lineHeight: "1.6", maxWidth: "480px", margin: "0 auto 26px" }}>
+                The blog hub supports written articles, PDF reports, and downloadable documents. Click below to upload your first publication.
               </p>
               <button
                 type="button"
@@ -451,7 +601,7 @@ export default function Blog() {
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                   <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                <span>Upload New Blog Post</span>
+                <span>Upload Article, PDF, or Document</span>
               </button>
             </div>
           ) : filteredPosts.length === 0 ? (
@@ -461,7 +611,7 @@ export default function Blog() {
                 <line x1="12" y1="8" x2="12" y2="12" />
                 <line x1="12" y1="16" x2="12.01" y2="16" />
               </svg>
-              <h3>No articles found</h3>
+              <h3>No publications found</h3>
               <p>{t("blog", "noResults", "No articles found matching your search. Try different keywords or browse all categories.")}</p>
               <button
                 type="button"
@@ -469,6 +619,7 @@ export default function Blog() {
                 style={{ marginTop: "16px" }}
                 onClick={() => {
                   setSelectedCategory("all");
+                  setSelectedFormat("all");
                   setSearchQuery("");
                 }}
               >
@@ -477,93 +628,114 @@ export default function Blog() {
             </div>
           ) : (
             <div className="blog-grid">
-              {filteredPosts.map((post) => (
-                <article key={post.id} className="blog-card">
-                  <span className="user-post-badge">New Upload</span>
-                  {post.image ? (
-                    <div className="blog-card-media" onClick={() => setSelectedPostForReader(post)} style={{ cursor: "pointer" }}>
-                      <img src={post.image} alt={post.title} className="blog-card-img" />
-                      <span className="blog-card-category">{post.category}</span>
-                      <span className="blog-card-readtime">{post.readTime}</span>
-                    </div>
-                  ) : (
-                    <div
-                      className="blog-card-media"
-                      onClick={() => setSelectedPostForReader(post)}
-                      style={{
-                        cursor: "pointer",
-                        background: "linear-gradient(135deg, #1c1d22 0%, #2f3039 100%)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
-                    >
-                      <span style={{ fontSize: "36px", opacity: 0.8 }}>📝</span>
-                      <span className="blog-card-category">{post.category}</span>
-                      <span className="blog-card-readtime">{post.readTime}</span>
-                    </div>
-                  )}
+              {filteredPosts.map((post) => {
+                const formatType = post.formatType || "post";
+                return (
+                  <article key={post.id} className="blog-card">
+                    <span className="user-post-badge">
+                      {getFormatIcon(formatType)} {getFormatLabel(formatType)}
+                    </span>
 
-                  <div className="blog-card-body">
-                    <span className="blog-card-date">{post.date}</span>
-                    <h3 className="blog-card-title" onClick={() => setSelectedPostForReader(post)}>
-                      {post.title}
-                    </h3>
-                    <p className="blog-card-summary">{post.summary}</p>
-
-                    {post.tags && post.tags.length > 0 && (
-                      <div className="blog-card-tags">
-                        {post.tags.slice(0, 4).map((tag, tIdx) => (
-                          <span key={tIdx} className="tag-badge">
-                            #{tag}
+                    {post.image ? (
+                      <div className="blog-card-media" onClick={() => setSelectedPostForReader(post)} style={{ cursor: "pointer" }}>
+                        <img src={post.image} alt={post.title} className="blog-card-img" />
+                        <span className="blog-card-category">{post.category}</span>
+                        <span className="blog-card-readtime">{post.readTime}</span>
+                      </div>
+                    ) : (
+                      <div
+                        className="blog-card-media"
+                        onClick={() => setSelectedPostForReader(post)}
+                        style={{
+                          cursor: "pointer",
+                          background: "linear-gradient(135deg, #1c1d22 0%, #2f3039 100%)",
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "6px",
+                          padding: "16px",
+                          textAlign: "center",
+                        }}
+                      >
+                        <span style={{ fontSize: "38px", opacity: 0.9 }}>{getFormatIcon(formatType)}</span>
+                        {post.attachment?.fileName && (
+                          <span style={{ fontSize: "12px", color: "#d1d3db", maxWidth: "90%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                            {post.attachment.fileName}
                           </span>
-                        ))}
+                        )}
+                        <span className="blog-card-category">{post.category}</span>
+                        <span className="blog-card-readtime">{post.readTime}</span>
                       </div>
                     )}
 
-                    <div className="blog-card-author-row">
-                      <div className="author-info">
-                        <div className="author-avatar">{post.authorInitials || "JG"}</div>
-                        <div className="author-names">
-                          <span className="author-name">{post.author}</span>
-                          <span className="author-role">{post.authorRole}</span>
+                    <div className="blog-card-body">
+                      <span className="blog-card-date">{post.date}</span>
+                      <h3 className="blog-card-title" onClick={() => setSelectedPostForReader(post)}>
+                        {post.title}
+                      </h3>
+                      <p className="blog-card-summary">{post.summary}</p>
+
+                      {post.tags && post.tags.length > 0 && (
+                        <div className="blog-card-tags">
+                          {post.tags.slice(0, 4).map((tag, tIdx) => (
+                            <span key={tIdx} className="tag-badge">
+                              #{tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="blog-card-author-row">
+                        <div className="author-info">
+                          <div className="author-avatar">{post.authorInitials || "JG"}</div>
+                          <div className="author-names">
+                            <span className="author-name">{post.author}</span>
+                            <span className="author-role">{post.authorRole}</span>
+                          </div>
+                        </div>
+
+                        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                          <button
+                            type="button"
+                            className="btn-delete-post"
+                            title="Delete this publication"
+                            onClick={() => handleDeletePost(post.id)}
+                          >
+                            Delete
+                          </button>
+                          <button
+                            type="button"
+                            className="btn-read-link"
+                            onClick={() => setSelectedPostForReader(post)}
+                          >
+                            <span>
+                              {formatType === "pdf"
+                                ? t("blog", "viewPdf", "Open PDF")
+                                : formatType === "document"
+                                ? t("blog", "downloadFile", "View / Download")
+                                : t("blog", "readArticle", "Read")}
+                            </span>
+                            <span aria-hidden="true">→</span>
+                          </button>
                         </div>
                       </div>
-
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                        <button
-                          type="button"
-                          className="btn-delete-post"
-                          title="Delete this article"
-                          onClick={() => handleDeletePost(post.id)}
-                        >
-                          Delete
-                        </button>
-                        <button
-                          type="button"
-                          className="btn-read-link"
-                          onClick={() => setSelectedPostForReader(post)}
-                        >
-                          <span>{t("blog", "readArticle", "Read")}</span>
-                          <span aria-hidden="true">→</span>
-                        </button>
-                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           )}
         </section>
 
-        {/* Upload Modal ("New Blog Uploadable Format") */}
+        {/* Upload Modal ("New Blog Uploadable Format": Post, PDF, or Document) */}
         {isUploadModalOpen && (
           <div className="blog-modal-overlay" onClick={() => setIsUploadModalOpen(false)}>
             <div className="blog-modal-container" onClick={(e) => e.stopPropagation()}>
               <div className="blog-modal-header">
                 <div>
                   <h2>{t("blog", "modalTitle", "Upload / Publish New Blog Post")}</h2>
-                  <p>{t("blog", "modalSubtitle", "Add a new perspective, case study, or trade briefing to The Jai Group knowledge hub.")}</p>
+                  <p>{t("blog", "modalSubtitle", "Add a new perspective, case study, PDF report, or document to The Jai Group knowledge hub.")}</p>
                 </div>
                 <button
                   type="button"
@@ -594,6 +766,93 @@ export default function Blog() {
 
               {activeModalTab === "write" ? (
                 <form className="blog-modal-body" onSubmit={handlePublish}>
+                  {/* Publication Format Selector */}
+                  <div className="form-group">
+                    <label>{t("blog", "fieldFormat", "Publication Format *")}</label>
+                    <div className="format-selector-grid">
+                      {[
+                        { key: "post", icon: "📝", label: t("blog", "formatPost", "Article Post"), desc: "Write / Markdown text" },
+                        { key: "pdf", icon: "📄", label: t("blog", "formatPdf", "PDF Report"), desc: "Upload & view .pdf" },
+                        { key: "document", icon: "📁", label: t("blog", "formatDocument", "Document"), desc: "DOCX, PPTX, TXT, XLS" },
+                      ].map((opt) => (
+                        <button
+                          key={opt.key}
+                          type="button"
+                          className={`format-option-btn ${formState.formatType === opt.key ? "active" : ""}`}
+                          onClick={() =>
+                            setFormState((prev) => ({
+                              ...prev,
+                              formatType: opt.key,
+                              attachment: opt.key === "post" ? null : prev.attachment,
+                            }))
+                          }
+                        >
+                          <span className="format-option-icon">{opt.icon}</span>
+                          <span className="format-option-text">
+                            <strong>{opt.label}</strong>
+                            <span>{opt.desc}</span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* PDF or Document Upload Zone */}
+                  {(formState.formatType === "pdf" || formState.formatType === "document") && (
+                    <div className="form-group">
+                      <label>
+                        {formState.formatType === "pdf" ? "Upload PDF File *" : "Upload Document File *"}
+                      </label>
+                      <div className="image-upload-zone" onClick={() => attachmentInputRef.current?.click()}>
+                        <input
+                          type="file"
+                          ref={attachmentInputRef}
+                          accept={
+                            formState.formatType === "pdf"
+                              ? ".pdf,application/pdf"
+                              : ".doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.md,.csv,.rtf,.odt"
+                          }
+                          style={{ display: "none" }}
+                          onChange={handleAttachmentFileUpload}
+                        />
+                        <span style={{ fontSize: "28px", display: "block", marginBottom: "6px" }}>
+                          {formState.formatType === "pdf" ? "📄" : "📁"}
+                        </span>
+                        <p style={{ margin: "0 0 4px", fontSize: "13.5px", fontWeight: "600", color: "#333" }}>
+                          {formState.formatType === "pdf"
+                            ? t("blog", "uploadPdfFile", "Click to upload a PDF file (.pdf, max 10 MB)")
+                            : t("blog", "uploadDocFile", "Click to upload a document (.doc, .docx, .ppt, .pptx, .xls, .xlsx, .txt, .md, max 10 MB)")}
+                        </p>
+                        <p style={{ margin: 0, fontSize: "12px", color: "#888" }}>
+                          {formState.formatType === "pdf"
+                            ? "Supports inline PDF preview & download"
+                            : "Supports document download and inline preview for text/markdown"}
+                        </p>
+                      </div>
+
+                      {formState.attachment && (
+                        <div className="attachment-card">
+                          <div className="attachment-card-info">
+                            <span className="attachment-file-badge">
+                              {getFileExtension(formState.attachment.fileName)}
+                            </span>
+                            <div className="attachment-file-meta">
+                              <span className="attachment-file-name">{formState.attachment.fileName}</span>
+                              <span className="attachment-file-size">{formatBytes(formState.attachment.fileSize)}</span>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            className="btn-delete-post"
+                            onClick={() => setFormState((prev) => ({ ...prev, attachment: null }))}
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   <div className="form-group">
                     <label>{t("blog", "fieldTitle", "Post Title *")}</label>
                     <input
@@ -637,7 +896,7 @@ export default function Blog() {
                     </div>
                   </div>
 
-                  {/* Featured Image Upload Options */}
+                  {/* Featured Cover Image */}
                   <div className="form-group">
                     <label>{t("blog", "fieldImage", "Featured Cover Image")}</label>
                     <div className="image-upload-zone" onClick={() => fileInputRef.current?.click()}>
@@ -688,19 +947,23 @@ export default function Blog() {
 
                   <div className="form-group">
                     <label>
-                      {t("blog", "fieldContent", "Full Article Content (Markdown / Formatted) *")}
-                      <span style={{ fontSize: "12px", fontWeight: "400", color: "#888", marginLeft: "8px" }}>
-                        ({formState.readTime} auto-calculated)
-                      </span>
+                      {formState.formatType === "post"
+                        ? t("blog", "fieldContent", "Full Article Content (Markdown / Formatted) *")
+                        : t("blog", "optionalNotes", "Executive Notes / Commentary (Optional)")}
+                      {formState.formatType === "post" && (
+                        <span style={{ fontSize: "12px", fontWeight: "400", color: "#888", marginLeft: "8px" }}>
+                          ({formState.readTime} auto-calculated)
+                        </span>
+                      )}
                     </label>
                     <textarea
-                      rows="8"
+                      rows={formState.formatType === "post" ? 8 : 4}
                       className="form-textarea"
-                      required
+                      required={formState.formatType === "post"}
                       placeholder={t(
                         "blog",
                         "fieldContentPlaceholder",
-                        "Write the article body here. Supports ## Headings, bullet points, quotes, and paragraphs..."
+                        "Write the article body or executive notes here. Supports ## Headings, bullet points, quotes, and paragraphs..."
                       )}
                       value={formState.content}
                       onChange={(e) => setFormState({ ...formState, content: e.target.value })}
@@ -747,8 +1010,8 @@ export default function Blog() {
                       >
                         {t("blog", "btnCancel", "Cancel")}
                       </button>
-                      <button type="submit" className="btn-publish">
-                        {t("blog", "btnPublish", "Publish Blog Post")}
+                      <button type="submit" className="btn-publish" disabled={isPublishing}>
+                        {isPublishing ? "Publishing..." : t("blog", "btnPublish", "Publish Blog Post")}
                       </button>
                     </div>
                   </div>
@@ -760,12 +1023,15 @@ export default function Blog() {
                       Card Preview:
                     </p>
                     <div className="blog-card" style={{ maxWidth: "420px" }}>
+                      <span className="user-post-badge">
+                        {getFormatIcon(formState.formatType)} {getFormatLabel(formState.formatType)}
+                      </span>
                       <div className="blog-card-media">
                         {formState.image ? (
                           <img src={formState.image} alt="Preview" className="blog-card-img" />
                         ) : (
                           <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#222" }}>
-                            <span style={{ fontSize: "36px" }}>📝</span>
+                            <span style={{ fontSize: "36px" }}>{getFormatIcon(formState.formatType)}</span>
                           </div>
                         )}
                         <span className="blog-card-category">{formState.category}</span>
@@ -773,7 +1039,7 @@ export default function Blog() {
                       </div>
                       <div className="blog-card-body">
                         <span className="blog-card-date">Today</span>
-                        <h3 className="blog-card-title">{formState.title || "Untitled Strategic Article"}</h3>
+                        <h3 className="blog-card-title">{formState.title || "Untitled Publication"}</h3>
                         <p className="blog-card-summary">
                           {formState.summary || "Summary excerpt will appear here..."}
                         </p>
@@ -790,15 +1056,33 @@ export default function Blog() {
                     </div>
                   </div>
 
+                  {formState.attachment && (
+                    <div className="attachment-card" style={{ marginBottom: "24px" }}>
+                      <div className="attachment-card-info">
+                        <span className="attachment-file-badge">
+                          {getFileExtension(formState.attachment.fileName)}
+                        </span>
+                        <div className="attachment-file-meta">
+                          <span className="attachment-file-name">{formState.attachment.fileName}</span>
+                          <span className="attachment-file-size">{formatBytes(formState.attachment.fileSize)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
                   <div style={{ borderTop: "1px solid #eee", paddingTop: "24px" }}>
                     <p style={{ fontSize: "12.5px", color: "#888", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: "700" }}>
-                      Article Body Preview:
+                      Content / Notes Preview:
                     </p>
                     <div className="reader-body">
                       {formState.content ? (
                         renderFormattedContent(formState.content)
                       ) : (
-                        <p style={{ fontStyle: "italic", color: "#999" }}>Content will be formatted here...</p>
+                        <p style={{ fontStyle: "italic", color: "#999" }}>
+                          {formState.formatType === "post"
+                            ? "Content will be formatted here..."
+                            : "No additional notes provided — the uploaded file will be displayed/downloadable in the reader."}
+                        </p>
                       )}
                     </div>
                   </div>
@@ -811,8 +1095,8 @@ export default function Blog() {
                     >
                       ← Back to Edit
                     </button>
-                    <button type="button" className="btn-publish" onClick={handlePublish}>
-                      {t("blog", "btnPublish", "Publish Blog Post")}
+                    <button type="button" className="btn-publish" onClick={handlePublish} disabled={isPublishing}>
+                      {isPublishing ? "Publishing..." : t("blog", "btnPublish", "Publish Blog Post")}
                     </button>
                   </div>
                 </div>
@@ -821,7 +1105,7 @@ export default function Blog() {
           </div>
         )}
 
-        {/* Full Article Reader Modal */}
+        {/* Full Article / PDF / Document Reader Modal */}
         {selectedPostForReader && (
           <div className="reader-modal-overlay" onClick={() => setSelectedPostForReader(null)}>
             <div className="reader-modal-container" onClick={(e) => e.stopPropagation()}>
@@ -837,13 +1121,17 @@ export default function Blog() {
               {selectedPostForReader.image ? (
                 <img src={selectedPostForReader.image} alt={selectedPostForReader.title} className="reader-hero-img" />
               ) : (
-                <div style={{ height: "240px", background: "linear-gradient(135deg, #1c1d22 0%, #2f3039 100%)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <span style={{ fontSize: "48px" }}>📝</span>
+                <div style={{ height: "200px", background: "linear-gradient(135deg, #1c1d22 0%, #2f3039 100%)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <span style={{ fontSize: "52px" }}>{getFormatIcon(selectedPostForReader.formatType || "post")}</span>
                 </div>
               )}
 
               <div className="reader-content-wrap">
                 <div className="reader-meta-bar">
+                  <span className="reader-category">
+                    {getFormatIcon(selectedPostForReader.formatType || "post")}{" "}
+                    {getFormatLabel(selectedPostForReader.formatType || "post")}
+                  </span>
                   <span className="reader-category">{selectedPostForReader.category}</span>
                   <span className="reader-readtime">⏱ {selectedPostForReader.readTime}</span>
                   <span style={{ color: "#aaa" }}>•</span>
@@ -882,9 +1170,69 @@ export default function Blog() {
                   </div>
                 </div>
 
-                <div className="reader-body">
-                  {renderFormattedContent(selectedPostForReader.content)}
-                </div>
+                {/* Attached PDF or Document Actions + Inline PDF Viewer */}
+                {selectedPostForReader.attachment?.dataUrl && (
+                  <div style={{ marginBottom: "28px" }}>
+                    <div className="attachment-card">
+                      <div className="attachment-card-info">
+                        <span className="attachment-file-badge">
+                          {getFileExtension(selectedPostForReader.attachment.fileName)}
+                        </span>
+                        <div className="attachment-file-meta">
+                          <span className="attachment-file-name">
+                            {selectedPostForReader.attachment.fileName}
+                          </span>
+                          <span className="attachment-file-size">
+                            {formatBytes(selectedPostForReader.attachment.fileSize)}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="attachment-actions">
+                        {selectedPostForReader.formatType === "pdf" && activeAttachmentBlobUrl && (
+                          <a
+                            href={activeAttachmentBlobUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-attachment-secondary"
+                          >
+                            {t("blog", "openNewTab", "Open in New Tab")}
+                          </a>
+                        )}
+                        <a
+                          href={activeAttachmentBlobUrl || selectedPostForReader.attachment.dataUrl}
+                          download={selectedPostForReader.attachment.fileName || "document"}
+                          className="btn-attachment-primary"
+                        >
+                          ⬇ {t("blog", "downloadFile", "Download File")}
+                        </a>
+                      </div>
+                    </div>
+
+                    {selectedPostForReader.formatType === "pdf" && activeAttachmentBlobUrl && (
+                      <div className="pdf-viewer-wrap">
+                        <iframe
+                          src={activeAttachmentBlobUrl}
+                          title={selectedPostForReader.title}
+                          className="pdf-viewer-frame"
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Summary & Written Body / Notes */}
+                {selectedPostForReader.summary && (
+                  <p style={{ fontSize: "17px", fontWeight: "500", color: "#444", lineHeight: "1.7", marginBottom: "24px" }}>
+                    {selectedPostForReader.summary}
+                  </p>
+                )}
+
+                {selectedPostForReader.content && (
+                  <div className="reader-body">
+                    {renderFormattedContent(selectedPostForReader.content)}
+                  </div>
+                )}
 
                 <div className="reader-footer">
                   <button
@@ -897,9 +1245,9 @@ export default function Blog() {
 
                   {selectedPostForReader.tags && (
                     <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-                      {selectedPostForReader.tags.map((t, idx) => (
+                      {selectedPostForReader.tags.map((tag, idx) => (
                         <span key={idx} className="tag-badge">
-                          #{t}
+                          #{tag}
                         </span>
                       ))}
                     </div>

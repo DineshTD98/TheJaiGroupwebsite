@@ -7,6 +7,11 @@ const blogSchema = new mongoose.Schema(
       required: [true, "Blog title is required."],
       trim: true,
     },
+    formatType: {
+      type: String,
+      enum: ["post", "pdf", "document"],
+      default: "post",
+    },
     category: {
       type: String,
       required: [true, "Category is required."],
@@ -48,8 +53,14 @@ const blogSchema = new mongoose.Schema(
     },
     content: {
       type: String,
-      required: [true, "Content is required."],
       trim: true,
+      default: "",
+    },
+    attachment: {
+      fileName: { type: String, default: "" },
+      mimeType: { type: String, default: "" },
+      fileSize: { type: Number, default: 0 },
+      dataUrl: { type: String, default: "" },
     },
     tags: {
       type: [String],

@@ -26,7 +26,7 @@ app.use(
   })
 );
 
-app.use(express.json({ limit: "10mb" }));
+app.use(express.json({ limit: "20mb" }));
 
 app.get("/api/health", (_req, res) => {
   const dbReady = mongoose.connection.readyState === 1;

@@ -6,6 +6,7 @@ const router = express.Router();
 const serializeBlog = (doc) => ({
   id: doc._id.toString(),
   title: doc.title,
+  formatType: doc.formatType || "post",
   category: doc.category,
   author: doc.author,
   authorRole: doc.authorRole,
@@ -14,7 +15,15 @@ const serializeBlog = (doc) => ({
   date: doc.date,
   image: doc.image,
   summary: doc.summary,
-  content: doc.content,
+  content: doc.content || "",
+  attachment: doc.attachment?.dataUrl
+    ? {
+        fileName: doc.attachment.fileName || "",
+        mimeType: doc.attachment.mimeType || "",
+        fileSize: doc.attachment.fileSize || 0,
+        dataUrl: doc.attachment.dataUrl || "",
+      }
+    : null,
   tags: doc.tags,
   isUserUploaded: doc.isUserUploaded,
   createdAt: doc.createdAt,
@@ -34,6 +43,7 @@ router.post("/", async (req, res) => {
   try {
     const {
       title,
+      formatType = "post",
       category,
       author,
       authorRole,
@@ -43,17 +53,34 @@ router.post("/", async (req, res) => {
       image,
       summary,
       content,
+      attachment,
       tags,
     } = req.body;
 
-    if (!title?.trim() || !summary?.trim() || !content?.trim() || !author?.trim()) {
+    const normalizedType = ["post", "pdf", "document"].includes(formatType) ? formatType : "post";
+    const hasAttachment = Boolean(attachment?.dataUrl);
+
+    if (!title?.trim() || !summary?.trim() || !author?.trim()) {
       return res.status(400).json({
-        message: "Title, author, summary, and content are required.",
+        message: "Title, author, and summary are required.",
+      });
+    }
+
+    if (normalizedType === "post" && !content?.trim()) {
+      return res.status(400).json({
+        message: "Article content is required for written posts.",
+      });
+    }
+
+    if ((normalizedType === "pdf" || normalizedType === "document") && !hasAttachment) {
+      return res.status(400).json({
+        message: `Please upload a ${normalizedType === "pdf" ? "PDF" : "document"} file.`,
       });
     }
 
     const post = await Blog.create({
       title,
+      formatType: normalizedType,
       category,
       author,
       authorRole,
@@ -62,7 +89,15 @@ router.post("/", async (req, res) => {
       date,
       image,
       summary,
-      content,
+      content: content || "",
+      attachment: hasAttachment
+        ? {
+            fileName: attachment.fileName || "",
+            mimeType: attachment.mimeType || "",
+            fileSize: Number(attachment.fileSize) || 0,
+            dataUrl: attachment.dataUrl,
+          }
+        : undefined,
       tags: Array.isArray(tags) ? tags : [],
       isUserUploaded: true,
     });
@@ -70,7 +105,7 @@ router.post("/", async (req, res) => {
     return res.status(201).json(serializeBlog(post));
   } catch (error) {
     console.error("Blog publish error:", error);
-    return res.status(500).json({ message: "Unable to publish blog post." });
+    return res.status(500).json({ message: "Unable to publish blog item." });
   }
 });
 
