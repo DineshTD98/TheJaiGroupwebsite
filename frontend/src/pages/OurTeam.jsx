@@ -85,16 +85,18 @@ const TEAM = [
     languages: "Fluent in Spanish, English, German, and Portuguese.",
   },
   {
-    name: "Sivaselvam Sivaperumal",
-    title: "Senior Associate",
+    name: "Siva Selvam",
+    title: "Senior Associate, Business Operations & Strategic Initiatives",
     photo: sivaPhoto,
     initials: "SS",
     academic: [
-      "Graduated in Mechanical Engineering from SASTRA University.",
+      "Holds a B.Tech in Mechanical Engineering from SASTRA Deemed University, South India.",
     ],
     experience: [
-      "Specializes in cross-border M&A research, commercial due diligence, target filtering, and techno-economic market feasibility modeling.",
-      "Supports corporate clients across industrial manufacturing, automotive, and emerging technology corridors.",
+      "Prior experience in procurement and business analysis.",
+      "At Jai Group, supports a broad range of activities spanning M&A, business development, executive assistance, and business operations.",
+      "Responsibilities include acquisition target research, strategic project coordination, executive support, and managing the administrative and operational activities of the India office.",
+      "Plays an integral role in coordinating and driving organizational initiatives from planning through execution.",
     ],
     languages: "Fluent in English and Tamil.",
   },
