@@ -1,0 +1,5 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { OFFICES } from "../data/site";
+export default function Footer() {
+    return (_jsxs("footer", { className: "bg-jai-dark text-gray-400 py-12", children: [_jsx("div", { className: "max-w-5xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-3 gap-10", children: OFFICES.map((office) => (_jsxs("div", { children: [_jsx("h3", { className: "text-white font-bold uppercase tracking-wide text-sm mb-4", children: office.country }), _jsx("p", { className: "text-sm leading-relaxed", children: office.lines.map((line) => (_jsxs("span", { children: [line, _jsx("br", {})] }, line))) }), _jsx("p", { className: "text-sm mt-3", children: _jsx("a", { href: office.telHref, className: "hover:text-jai-orange transition-colors", children: office.phone }) }), _jsx("p", { className: "text-sm", children: _jsx("a", { href: "mailto:info@thejaigroup.com", className: "hover:text-jai-orange transition-colors", children: "info@thejaigroup.com" }) })] }, office.country))) }), _jsxs("div", { className: "text-center text-xs text-gray-500 mt-12", children: ["\u00A9 ", new Date().getFullYear(), " The Jai Group"] })] }));
+}

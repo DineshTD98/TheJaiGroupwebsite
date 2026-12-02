@@ -1,0 +1,15 @@
+[
+  { "name": "TVS", "file": "/logos/tvs.png" },
+  { "name": "Vale", "file": "/logos/vale.png" },
+  { "name": "SunCoke", "file": "/logos/suncoke.png" },
+  { "name": "Torrent", "file": "/logos/torrent.png" },
+  { "name": "Bharat Petroleum", "file": "/logos/bharat.png" },
+  { "name": "Royal Enfield", "file": "/logos/royal.png" },
+  { "name": "Aditya Birla Group", "file": "/logos/adityabirla.jpeg" },
+  { "name": "Alpargatas", "file": "/logos/alpargatas.jpeg" },
+  { "name": "CHS", "file": "/logos/chs.jpeg" },
+  { "name": "Engevix", "file": "/logos/engevix.jpeg" },
+  { "name": "Santa Luzia", "file": "/logos/santaluzia.jpeg" },
+  { "name": "FCC", "file": "/logos/fcc.jpeg" },
+  { "name": "Promon", "file": "/logos/promon.jpeg" }
+]
