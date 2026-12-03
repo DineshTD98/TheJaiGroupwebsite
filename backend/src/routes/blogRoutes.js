@@ -5,7 +5,7 @@ import Blog from "../models/Blog.js";
 const router = express.Router();
 
 function getAdminPassword() {
-  return process.env.BLOG_ADMIN_PASSWORD || "JaiGroupAdmin2026";
+  return process.env.BLOG_ADMIN_PASSWORD || "TJG@2026";
 }
 
 function createAdminToken(password) {
