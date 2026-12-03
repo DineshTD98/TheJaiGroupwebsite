@@ -11,6 +11,7 @@ export const NAV_LINKS = [
     { label: "Blog", path: "/blog" },
     { label: "Our Team", path: "/our-team" },
     { label: "Contact Us", path: "/contact-us" },
+    { label: "Admin", path: "/admin" },
 ];
 export const LANGUAGES_HOME = [
     {

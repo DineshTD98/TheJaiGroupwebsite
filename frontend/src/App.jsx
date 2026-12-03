@@ -8,6 +8,7 @@ import OurPresence from "./pages/OurPresence.jsx";
 import OurTeam from "./pages/OurTeam.jsx";
 import ContactUs from "./pages/ContactUs.jsx";
 import Blog from "./pages/Blog.jsx";
+import Admin from "./pages/Admin.jsx";
 import EmergingMarketsDetail from "./pages/EmergingMarketsDetail.jsx";
 import StrategyConsultingDetail from "./pages/StrategyConsultingDetail.jsx";
 import MarketEntryDetail from "./pages/MarketEntryDetail.jsx";
@@ -31,10 +32,14 @@ export default function App() {
           <Route path="/services/" element={<Services />} />
           <Route path="/services.html" element={<Services />} />
 
-          {/* Blog Page & Uploadable Format */}
+          {/* Blog Page & Admin Portal */}
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/" element={<Blog />} />
           <Route path="/blog/:id" element={<Blog />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="/admin/" element={<Admin />} />
+          <Route path="/pt-br/admin" element={<Admin />} />
+          <Route path="/es/admin" element={<Admin />} />
 
           {/* Our Presence */}
           <Route path="/our-presence" element={<OurPresence />} />
