@@ -1,6 +1,5 @@
 import { useState } from "react";
-
-const API_URL = import.meta.env.VITE_API_URL || "";
+import apiClient, { getApiErrorMessage } from "../api/client.js";
 
 export default function Newsletter() {
   const [email, setEmail] = useState("");
@@ -16,18 +15,10 @@ export default function Newsletter() {
     setIsSubmitting(true);
     setError("");
     try {
-      const response = await fetch(`${API_URL}/api/newsletter`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const result = await response.json();
-      if (!response.ok) {
-        throw new Error(result.message || "Unable to subscribe. Please try again.");
-      }
+      await apiClient.post("/api/newsletter", { email });
       setSubmitted(true);
     } catch (error) {
-      setError(error instanceof Error ? error.message : "Unable to subscribe. Please try again.");
+      setError(getApiErrorMessage(error, "Unable to subscribe. Please try again."));
     } finally {
       setIsSubmitting(false);
     }

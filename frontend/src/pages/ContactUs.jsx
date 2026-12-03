@@ -1,10 +1,9 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import ServiceLayout from "../components/ServiceLayout.jsx";
+import apiClient, { getApiErrorMessage } from "../api/client.js";
 import "./ContactUs.css";
 import bannerImage from "../assets/contactusimage.avif";
-
-const API_URL = import.meta.env.VITE_API_URL || "";
 
 const PRESENCE_TABS = [
   {
@@ -87,20 +86,10 @@ export default function ContactUs() {
     setIsSubmitting(true);
     setSubmitError("");
     try {
-      const response = await fetch(`${API_URL}/api/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      const result = await response.json();
-      if (!response.ok) {
-        throw new Error(result.message || "Unable to send your inquiry. Please try again.");
-      }
+      await apiClient.post("/api/contact", form);
       setSubmitted(true);
     } catch (error) {
-      setSubmitError(
-        error instanceof Error ? error.message : "Unable to send your inquiry. Please try again."
-      );
+      setSubmitError(getApiErrorMessage(error, "Unable to send your inquiry. Please try again."));
     } finally {
       setIsSubmitting(false);
     }

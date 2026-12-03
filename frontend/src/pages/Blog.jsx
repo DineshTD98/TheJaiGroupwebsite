@@ -2,10 +2,10 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import ServiceLayout from "../components/ServiceLayout.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import apiClient from "../api/client.js";
 import "./Blog.css";
 
 const STORAGE_KEY = "thejaigroup_uploaded_blogs";
-const API_URL = import.meta.env.VITE_API_URL || "";
 const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB limit so Base64 payload fits inside MongoDB 16 MB doc limit
 
 function formatBytes(bytes) {
@@ -69,9 +69,9 @@ export default function Blog() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch(`${API_URL}/api/blogs`)
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-      .then((data) => {
+    apiClient
+      .get("/api/blogs")
+      .then(({ data }) => {
         if (!cancelled && Array.isArray(data)) {
           setPosts(data);
           try {
@@ -309,13 +309,9 @@ export default function Blog() {
     setIsPublishing(true);
     let savedPost = { ...payload, id: "post-" + Date.now() };
     try {
-      const response = await fetch(`${API_URL}/api/blogs`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (response.ok) {
-        savedPost = await response.json();
+      const { data } = await apiClient.post("/api/blogs", payload);
+      if (data) {
+        savedPost = data;
       }
     } catch (err) {
       console.warn("Saving locally; backend unavailable:", err);
@@ -404,7 +400,7 @@ export default function Blog() {
     if (window.confirm(t("blog", "confirmDelete", "Are you sure you want to delete this post?"))) {
       if (/^[0-9a-fA-F]{24}$/.test(id)) {
         try {
-          await fetch(`${API_URL}/api/blogs/${id}`, { method: "DELETE" });
+          await apiClient.delete(`/api/blogs/${id}`);
         } catch (err) {
           console.warn("Could not delete post on backend:", err);
         }
