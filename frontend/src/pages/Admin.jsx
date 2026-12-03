@@ -66,8 +66,10 @@ export default function Admin() {
     isUserUploaded: true,
   });
 
+  const [backendOffline, setBackendOffline] = useState(false);
+
   useEffect(() => {
-    if (!adminToken) return;
+    if (!adminToken || adminToken === "local-admin-mode") return;
     let cancelled = false;
     apiClient
       .get("/api/blogs/admin-verify", {
@@ -93,6 +95,14 @@ export default function Admin() {
       ]);
       if (blogsRes.status === "fulfilled" && Array.isArray(blogsRes.value.data)) {
         setPosts(blogsRes.value.data);
+        setBackendOffline(false);
+      } else {
+        setBackendOffline(true);
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) setPosts(parsed);
+        }
       }
       if (contactRes.status === "fulfilled" && Array.isArray(contactRes.value.data)) {
         setInquiries(contactRes.value.data);
@@ -102,6 +112,7 @@ export default function Admin() {
       }
     } catch (err) {
       console.warn("Error loading admin data:", err);
+      setBackendOffline(true);
     }
   };
 
@@ -126,17 +137,37 @@ export default function Admin() {
     if (!adminPassword.trim()) return;
     setIsLoggingIn(true);
     setAdminError("");
+    const expectedLocal = import.meta.env.VITE_BLOG_ADMIN_PASSWORD || "TJG@2026";
     try {
       const { data } = await apiClient.post("/api/blogs/admin-login", {
         password: adminPassword,
       });
       if (data?.token) {
+        setBackendOffline(false);
         setAdminToken(data.token);
         sessionStorage.setItem(ADMIN_TOKEN_KEY, data.token);
         setAdminPassword("");
+      } else if (adminPassword === expectedLocal) {
+        setBackendOffline(true);
+        setAdminToken("local-admin-mode");
+        sessionStorage.setItem(ADMIN_TOKEN_KEY, "local-admin-mode");
+        setAdminPassword("");
+      } else {
+        setAdminError("Invalid admin password.");
       }
     } catch (err) {
-      setAdminError(getApiErrorMessage(err, "Invalid admin password or server unavailable."));
+      const status = err?.response?.status;
+      if (status === 401) {
+        setAdminError(getApiErrorMessage(err, "Invalid admin password."));
+      } else if (adminPassword === expectedLocal) {
+        // Backend is not running or unreachable — allow local admin mode so uploads still work
+        setBackendOffline(true);
+        setAdminToken("local-admin-mode");
+        sessionStorage.setItem(ADMIN_TOKEN_KEY, "local-admin-mode");
+        setAdminPassword("");
+      } else {
+        setAdminError("Invalid admin password.");
+      }
     } finally {
       setIsLoggingIn(false);
     }
@@ -515,6 +546,22 @@ export default function Admin() {
             </div>
           ) : (
             <div>
+              {backendOffline && (
+                <div
+                  role="status"
+                  style={{
+                    marginBottom: "20px",
+                    padding: "12px 16px",
+                    borderRadius: "10px",
+                    background: "#fff8ec",
+                    border: "1px solid #f2c97d",
+                    color: "#7c5208",
+                    fontSize: "13.5px",
+                  }}
+                >
+                  Backend API is currently offline — running in local browser mode (uploads are saved in this browser until the backend &amp; MongoDB Atlas server is running).
+                </div>
+              )}
               {/* Admin Section Tabs */}
               <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "28px" }}>
                 {[
