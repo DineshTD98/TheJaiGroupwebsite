@@ -2,7 +2,8 @@ import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import LanguageSelector from "../components/LanguageSelector.jsx";
-import { navCopy, aboutCopy } from "../data/translations.js";
+import { navCopy, aboutCopy, homeCopy, commonCopy } from "../data/translations.js";
+import { aboutExtraCopy, homeExtraCopy } from "../data/pageTranslations.js";
 import "./About.css";
 
 export default function About() {
@@ -10,6 +11,10 @@ export default function About() {
   const { locale, t } = useLanguage();
   const nav = navCopy[locale] || navCopy.en;
   const copy = aboutCopy[locale] || aboutCopy.en;
+  const extra = aboutExtraCopy[locale] || aboutExtraCopy.en;
+  const home = homeCopy[locale] || homeCopy.en;
+  const homeExtra = homeExtraCopy[locale] || homeExtraCopy.en;
+  const common = commonCopy[locale] || commonCopy.en;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -407,21 +412,17 @@ export default function About() {
           <div className="wrap page-hero-grid">
             <div>
               <p className="crumbs">
-                <a href="/">Home</a> / <span>About Us</span>
+                <Link to="/">{copy.crumbsHome}</Link> / <span>{copy.crumbsAbout}</span>
               </p>
               <h1>
                 <span className="line">
-                  <span>A boutique international</span>
+                  <span>{extra.heroLine1}</span>
                 </span>
                 <span className="line">
-                  <span>growth advisory firm.</span>
+                  <span>{extra.heroLine2}</span>
                 </span>
               </h1>
-              <p className="lede">
-                We are a business services firm that focuses on serving emerging market multinationals. To enhance the
-                competitive advantage of our clients, we offer a wide range of business services all connected with one
-                theme: globalization.
-              </p>
+              <p className="lede">{extra.heroLede}</p>
             </div>
             <svg id="heroScene" viewBox="0 0 800 420" aria-hidden="true">
               <rect x="0" y="330" width="300" height="90" fill="#f2f2f2" />
@@ -517,20 +518,14 @@ export default function About() {
         {/* BIG-FIRM RIGOR, BOUTIQUE PRACTICALITY */}
         <section className="section blend" data-milestone="" data-draw="">
           <div className="wrap">
-            <p className="kicker">Built for emerging markets</p>
-            <h2>The rigor of a large consultancy, the practicality of a boutique.</h2>
-            <p className="intro">
-              With a presence in Brazil, Mexico and India, The Jai Group combines the rigor and professionalism of its
-              larger competitors with the practicality and value approach its core clients demand.
-            </p>
+            <p className="kicker">{extra.blendKicker}</p>
+            <h2>{extra.blendTitle}</h2>
+            <p className="intro">{extra.blendIntro}</p>
             <div className="blend-grid">
               <article className="blend-card">
-                <span className="tag">Rigor</span>
-                <h3>Big-firm training</h3>
-                <p>
-                  Our principals and senior managers had successful careers in world-renowned management consultancies,
-                  where they learnt the consulting skills they use today to serve emerging market multinationals.
-                </p>
+                <span className="tag">{extra.rigorTag}</span>
+                <h3>{extra.rigorTitle}</h3>
+                <p>{extra.rigorDesc}</p>
               </article>
               <div className="blend-join" aria-hidden="true">
                 <svg viewBox="0 0 96 96">
@@ -540,12 +535,9 @@ export default function About() {
                 </svg>
               </div>
               <article className="blend-card">
-                <span className="tag">Practicality</span>
-                <h3>Boutique freedom</h3>
-                <p>
-                  They chose to serve those clients from within a more flexible, entrepreneurial and emerging-markets-friendly
-                  environment, combining professional rigor with the practicality and value approach our core clients demand.
-                </p>
+                <span className="tag">{extra.pracTag}</span>
+                <h3>{extra.pracTitle}</h3>
+                <p>{extra.pracDesc}</p>
               </article>
             </div>
           </div>
@@ -555,58 +547,20 @@ export default function About() {
         <section className="section values-sec" data-milestone="">
           <div className="wrap values-grid">
             <div className="values">
-              <p className="kicker">What guides us</p>
-              <h2>Our Values</h2>
+              <p className="kicker">{copy.valuesKicker}</p>
+              <h2>{copy.valuesTitle}</h2>
               <ul>
-                <li>
-                  <svg viewBox="0 0 48 48" aria-hidden="true">
-                    <path d="M8,40 H16 V30 H24 V20 H32 V10 H40" fill="none" stroke="#FA6426" strokeWidth="3" />
-                  </svg>
-                  <div>
-                    <h3>Practicality and Focus</h3>
-                    <p>
-                      Focus on the practical needs of entrepreneurs: All our analyses are results-focused. At the same
-                      time, we know what will best serve our clients’ needs and will always conform to their requirements.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <svg viewBox="0 0 48 48" aria-hidden="true">
-                    <g fill="#bdbdbd">
-                      <circle cx="12" cy="24" r="3" />
-                      <circle cx="36" cy="24" r="3" />
-                      <circle cx="24" cy="12" r="3" />
-                      <circle cx="24" cy="36" r="3" />
-                    </g>
-                    <path
-                      d="M12,24 Q24,4 36,24 Q24,44 12,24 Z M24,12 Q44,24 24,36 Q4,24 24,12 Z"
-                      fill="none"
-                      stroke="#FA6426"
-                      strokeWidth="2"
-                    />
-                  </svg>
-                  <div>
-                    <h3>Mutual Respect for All Our Stakeholders</h3>
-                    <p>
-                      We value and respect all our stakeholders, including our employees and partners, so as to create an
-                      organization with which everybody wants to work.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <svg viewBox="0 0 48 48" aria-hidden="true">
-                    <rect x="10" y="10" width="28" height="28" fill="none" stroke="#bdbdbd" strokeWidth="2" />
-                    <path d="M24,6 L42,24 L24,42 L6,24 Z" fill="none" stroke="#FA6426" strokeWidth="2" />
-                    <circle cx="24" cy="24" r="3" fill="#FA6426" />
-                  </svg>
-                  <div>
-                    <h3>End Product Quality</h3>
-                    <p>
-                      Analytical rigor with a high degree of objectivity: We do not make recommendations that are not
-                      clearly thought-out and backed by facts and rigorous analysis.
-                    </p>
-                  </div>
-                </li>
+                {copy.values.slice(0, 3).map((val, vIdx) => (
+                  <li key={vIdx}>
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                      <path d="M8,40 H16 V30 H24 V20 H32 V10 H40" fill="none" stroke="#FA6426" strokeWidth="3" />
+                    </svg>
+                    <div>
+                      <h3>{val.title}</h3>
+                      <p>{val.body}</p>
+                    </div>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -616,12 +570,12 @@ export default function About() {
         <section className="cta" id="contact" data-milestone="">
           <div className="wrap">
             <p className="kicker" style={{ color: "#fff", opacity: 0.85 }}>
-              Contact Us
+              {homeExtra.ctaKicker}
             </p>
-            <h2>We help you build your international growth.</h2>
+            <h2>{homeExtra.ctaTitle}</h2>
             <div className="contact-row">
               <a className="btn" href="mailto:info@thejaigroup.com">
-                Email us
+                {homeExtra.ctaEmailBtn}
               </a>
               <a className="contact-mail" href="mailto:info@thejaigroup.com">
                 info@thejaigroup.com
@@ -641,42 +595,42 @@ export default function About() {
         <div className="wrap">
           <div className="footer-grid">
             <div>
-              <a className="logo" href="/">
+              <Link className="logo" to="/">
                 <b>The Jai Group</b>
-                <small>We help you build your international growth</small>
-              </a>
+                <small>{nav.tagline}</small>
+              </Link>
               <p style={{ margin: "20px 0 0" }}>
                 <a href="mailto:info@thejaigroup.com">info@thejaigroup.com</a>
               </p>
             </div>
             <div>
-              <h4>Company</h4>
+              <h4>{common.company}</h4>
               <ul>
                 <li>
-                  <a href="/about-us/">About Us</a>
+                  <Link to="/about-us">{nav.about}</Link>
                 </li>
                 <li>
-                  <a href="/services/">Services</a>
+                  <Link to="/services">{nav.services}</Link>
                 </li>
                 <li>
-                  <a href="/our-presence">Our Presence</a>
+                  <Link to="/our-presence">{nav.ourPresence}</Link>
                 </li>
                 <li>
                   <a href="/#accelerator">LATAM Accelerator</a>
                 </li>
                 <li>
-                  <a href="/blog/">Blog</a>
+                  <Link to="/blog">{nav.blog}</Link>
                 </li>
                 <li>
-                  <a href="/our-team/">Our Team</a>
+                  <Link to="/our-team">{nav.ourTeam}</Link>
                 </li>
                 <li>
-                  <a href="/contact-us">Contact Us</a>
+                  <Link to="/contact-us">{nav.contactUs}</Link>
                 </li>
               </ul>
             </div>
             <div>
-              <h4>Permanent Offices</h4>
+              <h4>{home.permOffices}</h4>
               <ul>
                 <li>Chennai, India</li>
                 <li>São Paulo, Brazil</li>
@@ -685,7 +639,7 @@ export default function About() {
               </ul>
             </div>
             <div>
-              <h4>Partner Network</h4>
+              <h4>{home.partnerNetwork}</h4>
               <ul>
                 <li>South America</li>
                 <li>Central America</li>
@@ -696,9 +650,9 @@ export default function About() {
             </div>
           </div>
           <div className="footer-meta">
-            <span>© <span id="aboutYear"></span> The Jai Group</span>
+            <span>© <span id="aboutYear"></span> The Jai Group. {common.rights}</span>
             <a href="#contact" style={{ textDecoration: "none" }}>
-              Contact Us
+              {nav.contactUs}
             </a>
           </div>
         </div>

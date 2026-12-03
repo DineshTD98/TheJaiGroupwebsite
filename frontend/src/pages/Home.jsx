@@ -3,12 +3,14 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import LanguageSelector from "../components/LanguageSelector.jsx";
 import { homeCopy, navCopy } from "../data/translations.js";
+import { homeExtraCopy } from "../data/pageTranslations.js";
 import "./Home.css";
 
 export default function Home() {
   const containerRef = useRef(null);
   const { locale, setLocale, t } = useLanguage();
   const copy = homeCopy[locale] || homeCopy.en;
+  const extra = homeExtraCopy[locale] || homeExtraCopy.en;
   const nav = navCopy[locale] || navCopy.en;
 
   useEffect(() => {
@@ -1165,34 +1167,34 @@ export default function Home() {
         <section className="journey" id="journey" aria-label="Our main corridor: from India to Latin America">
           <div className="journey-sticky">
             <div className="journey-copy">
-              <p className="kicker">From India to Latin America</p>
+              <p className="kicker">{extra.journeyKicker}</p>
               <p className="say">
-                We have helped several Latin American, US, and Indian companies to{" "}
+                {extra.journeyIntro}{" "}
                 <span className="ph" data-i="0">
-                  explore new regions
+                  {extra.journeyPhases[0]}
                 </span>
                 ,{" "}
                 <span className="ph" data-i="1">
-                  discover opportunities
+                  {extra.journeyPhases[1]}
                 </span>
                 ,{" "}
                 <span className="ph" data-i="2">
-                  set up base
+                  {extra.journeyPhases[2]}
                 </span>
                 ,{" "}
                 <span className="ph" data-i="3">
-                  build businesses
+                  {extra.journeyPhases[3]}
                 </span>
-                , and{" "}
+                ,{" "}
                 <span className="ph" data-i="4">
-                  scale-up local operations
+                  {extra.journeyPhases[4]}
                 </span>
                 .
               </p>
             </div>
             <div className="journey-hint" aria-hidden="true">
               <i />
-              Scroll to travel
+              {extra.journeyHint}
             </div>
 
             <svg id="panorama" viewBox="0 0 3600 1000" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
@@ -1347,15 +1349,11 @@ export default function Home() {
         {/* MISSION */}
         <section className="mission" data-milestone="">
           <div className="wrap">
-            <p className="kicker">Our mission</p>
+            <p className="kicker">{extra.missionKicker}</p>
             <p className="big" id="missionLine">
-              Our mission is to help clients grow by leveraging globalization, independent of their starting point.
+              {copy.mission}
             </p>
-            <p className="sub">
-              The Jai Group is a boutique international growth advisory firm based in the Americas and India with the mission
-              to help companies of all sizes build and sustain businesses using access to international markets, resources, and
-              technologies.
-            </p>
+            <p className="sub">{extra.missionSub}</p>
           </div>
         </section>
 
@@ -1363,14 +1361,10 @@ export default function Home() {
         <section className="section" id="how" data-milestone="" data-draw="">
           <div className="wrap roles-grid">
             <div className="roles-intro">
-              <p className="kicker">How we work</p>
-              <h2>Consultants, managers and deal makers.</h2>
-              <p>
-                The Jai Group sees its work as facilitating the engagement of capital and technology with resources and
-                markets. Whether consulting or acting as managers or doing deals, The Jai Group provides access to markets,
-                resources, technology and capital.
-              </p>
-              <p>We act as a one stop shop for all business issues connected with globalization.</p>
+              <p className="kicker">{extra.howKicker}</p>
+              <h2>{extra.howTitle}</h2>
+              <p>{extra.howP1}</p>
+              <p>{extra.howP2}</p>
             </div>
             <svg id="accessMap" viewBox="0 0 520 420" aria-label="The Jai Group connects markets, resources, technology and capital">
               <path className="draw" d="M260,210 C200,150 150,110 110,90" />
@@ -1386,25 +1380,25 @@ export default function Home() {
               <g className="node">
                 <circle cx="110" cy="90" r="54" />
                 <text x="110" y="96">
-                  Markets
+                  {extra.nodeMarkets}
                 </text>
               </g>
               <g className="node">
                 <circle cx="410" cy="90" r="54" />
                 <text x="410" y="96">
-                  Resources
+                  {extra.nodeResources}
                 </text>
               </g>
               <g className="node">
                 <circle cx="110" cy="330" r="54" />
                 <text x="110" y="337">
-                  Technology
+                  {extra.nodeTechnology}
                 </text>
               </g>
               <g className="node">
                 <circle cx="410" cy="330" r="54" />
                 <text x="410" y="337">
-                  Capital
+                  {extra.nodeCapital}
                 </text>
               </g>
               <g className="hub">
@@ -1517,50 +1511,25 @@ export default function Home() {
               <div className="network-head">
                 <h3>
                   <i className="sw network" />
-                  Partner Network
+                  {copy.partnerNetwork}
                 </h3>
-                <p>
-                  Beyond our permanent offices, our connections, partners and market presence reach across Latin America,
-                  Central America and the Caribbean, with partners in Turkey and South Africa.
-                </p>
+                <p>{extra.partnerNetworkDesc}</p>
               </div>
               <ul className="network-list">
-                <li>
-                  <button type="button" data-goto="sa">
-                    <strong>South America</strong>
-                    <span>Argentina to Venezuela</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-goto="ca">
-                    <strong>Central America</strong>
-                    <span>Guatemala to Panama</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-goto="car">
-                    <strong>Caribbean</strong>
-                    <span>Cuba to Trinidad and Tobago</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-goto="tr">
-                    <strong>Turkey</strong>
-                    <span>Europe and the Middle East</span>
-                  </button>
-                </li>
-                <li>
-                  <button type="button" data-goto="za">
-                    <strong>South Africa</strong>
-                    <span>Africa</span>
-                  </button>
-                </li>
+                {extra.networkRegions.map((nr) => (
+                  <li key={nr.key}>
+                    <button type="button" data-goto={nr.key}>
+                      <strong>{nr.name}</strong>
+                      <span>{nr.sub}</span>
+                    </button>
+                  </li>
+                ))}
               </ul>
             </div>
             <div style={{ textAlign: "center", marginTop: "40px" }}>
-              <a href="/our-presence" className="btn btn-primary" style={{ padding: "16px 32px", fontSize: "14px" }}>
-                Explore Detailed Regional Hubs &amp; Global Footprint →
-              </a>
+              <Link to="/our-presence" className="btn btn-primary" style={{ padding: "16px 32px", fontSize: "14px" }}>
+                {extra.exploreHubsBtn}
+              </Link>
             </div>
           </div>
         </section>
@@ -1569,12 +1538,12 @@ export default function Home() {
         <section className="cta" id="contact" data-milestone="">
           <div className="wrap">
             <p className="kicker" style={{ color: "#fff", opacity: 0.85 }}>
-              Contact Us
+              {extra.ctaKicker}
             </p>
-            <h2>We help you build your international growth.</h2>
+            <h2>{extra.ctaTitle}</h2>
             <div className="contact-row">
               <a className="btn" href="mailto:info@thejaigroup.com">
-                Email us
+                {extra.ctaEmailBtn}
               </a>
               <a className="contact-mail" href="mailto:info@thejaigroup.com">
                 info@thejaigroup.com

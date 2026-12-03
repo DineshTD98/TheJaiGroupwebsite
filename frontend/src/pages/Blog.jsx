@@ -2,10 +2,12 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import ServiceLayout from "../components/ServiceLayout.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
-import apiClient from "../api/client.js";
+import apiClient, { getApiErrorMessage } from "../api/client.js";
+import { adminBlogCopy } from "../data/pageTranslations.js";
 import "./Blog.css";
 
 const STORAGE_KEY = "thejaigroup_uploaded_blogs";
+const ADMIN_TOKEN_KEY = "thejaigroup_blog_admin_token";
 const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB limit so Base64 payload fits inside MongoDB 16 MB doc limit
 
 function formatBytes(bytes) {
@@ -41,9 +43,69 @@ function dataUrlToBlobUrl(dataUrl) {
 
 export default function Blog() {
   const { t, locale } = useLanguage();
+  const adminCopy = adminBlogCopy[locale] || adminBlogCopy.en;
   const fileInputRef = useRef(null);
   const attachmentInputRef = useRef(null);
   const jsonInputRef = useRef(null);
+
+  const [adminToken, setAdminToken] = useState(() => {
+    try {
+      return sessionStorage.getItem(ADMIN_TOKEN_KEY) || "";
+    } catch {
+      return "";
+    }
+  });
+  const isAdmin = Boolean(adminToken);
+  const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
+  const [adminPassword, setAdminPassword] = useState("");
+  const [adminError, setAdminError] = useState("");
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+
+  useEffect(() => {
+    if (!adminToken) return;
+    let cancelled = false;
+    apiClient
+      .get("/api/blogs/admin-verify", {
+        headers: { "x-admin-token": adminToken },
+      })
+      .catch((err) => {
+        if (!cancelled && err?.response?.status === 401) {
+          setAdminToken("");
+          sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [adminToken]);
+
+  const handleAdminLogin = async (e) => {
+    e.preventDefault();
+    if (!adminPassword.trim()) return;
+    setIsLoggingIn(true);
+    setAdminError("");
+    try {
+      const { data } = await apiClient.post("/api/blogs/admin-login", {
+        password: adminPassword,
+      });
+      if (data?.token) {
+        setAdminToken(data.token);
+        sessionStorage.setItem(ADMIN_TOKEN_KEY, data.token);
+        setAdminPassword("");
+        setIsAdminModalOpen(false);
+      }
+    } catch (err) {
+      setAdminError(getApiErrorMessage(err, "Invalid admin password or server unavailable."));
+    } finally {
+      setIsLoggingIn(false);
+    }
+  };
+
+  const handleAdminLogout = () => {
+    setAdminToken("");
+    sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+    setIsUploadModalOpen(false);
+  };
 
   // Load cached posts first, then hydrate from backend MongoDB Atlas
   const [posts, setPosts] = useState(() => {
@@ -307,17 +369,28 @@ export default function Blog() {
     };
 
     setIsPublishing(true);
-    let savedPost = { ...payload, id: "post-" + Date.now() };
+    let savedPost = null;
     try {
-      const { data } = await apiClient.post("/api/blogs", payload);
+      const { data } = await apiClient.post("/api/blogs", payload, {
+        headers: { "x-admin-token": adminToken },
+      });
       if (data) {
         savedPost = data;
       }
     } catch (err) {
+      if (err?.response?.status === 401) {
+        alert("Admin session expired. Please log in again.");
+        handleAdminLogout();
+        setIsAdminModalOpen(true);
+        setIsPublishing(false);
+        return;
+      }
       console.warn("Saving locally; backend unavailable:", err);
+      savedPost = { ...payload, id: "post-" + Date.now() };
     } finally {
       setIsPublishing(false);
     }
+    if (!savedPost) return;
 
     const updated = [savedPost, ...posts];
     savePosts(updated);
@@ -395,13 +468,22 @@ export default function Blog() {
     reader.readAsText(file);
   };
 
-  // Delete an uploaded post
+  // Delete an uploaded post (Admin only)
   const handleDeletePost = async (id) => {
+    if (!isAdmin) return;
     if (window.confirm(t("blog", "confirmDelete", "Are you sure you want to delete this post?"))) {
       if (/^[0-9a-fA-F]{24}$/.test(id)) {
         try {
-          await apiClient.delete(`/api/blogs/${id}`);
+          await apiClient.delete(`/api/blogs/${id}`, {
+            headers: { "x-admin-token": adminToken },
+          });
         } catch (err) {
+          if (err?.response?.status === 401) {
+            alert("Admin session expired. Please log in again.");
+            handleAdminLogout();
+            setIsAdminModalOpen(true);
+            return;
+          }
           console.warn("Could not delete post on backend:", err);
         }
       }
@@ -493,16 +575,58 @@ export default function Blog() {
             </p>
 
             <div className="blog-hero-actions">
-              <button
-                type="button"
-                className="btn-upload-blog"
-                onClick={() => setIsUploadModalOpen(true)}
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span>{t("blog", "uploadButton", "+ Upload New Blog")}</span>
-              </button>
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+                {isAdmin ? (
+                  <>
+                    <button
+                      type="button"
+                      className="btn-upload-blog"
+                      onClick={() => setIsUploadModalOpen(true)}
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                        <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      <span>{t("blog", "uploadButton", "+ Upload New Blog")}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleAdminLogout}
+                      style={{
+                        padding: "11px 16px",
+                        borderRadius: "8px",
+                        border: "1px solid rgba(255,255,255,0.25)",
+                        background: "rgba(255,255,255,0.08)",
+                        color: "#fff",
+                        fontSize: "13px",
+                        fontWeight: "600",
+                        cursor: "pointer",
+                      }}
+                    >
+                      🔓 {adminCopy.adminActiveBadge} · {adminCopy.adminLogoutBtn}
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAdminError("");
+                      setIsAdminModalOpen(true);
+                    }}
+                    style={{
+                      padding: "11px 18px",
+                      borderRadius: "8px",
+                      border: "1px solid rgba(255,255,255,0.28)",
+                      background: "rgba(255,255,255,0.08)",
+                      color: "#fff",
+                      fontSize: "13.5px",
+                      fontWeight: "600",
+                      cursor: "pointer",
+                    }}
+                  >
+                    🔒 {adminCopy.adminLoginBtn}
+                  </button>
+                )}
+              </div>
 
               <div className="blog-search-wrap">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -583,22 +707,24 @@ export default function Blog() {
                 </svg>
               </div>
               <h3 style={{ fontSize: "22px", fontWeight: "700", color: "#1c1d22", marginBottom: "10px" }}>
-                No Publications Yet
+                {adminCopy.emptyPublicTitle}
               </h3>
               <p style={{ fontSize: "15px", color: "#666", lineHeight: "1.6", maxWidth: "480px", margin: "0 auto 26px" }}>
-                The blog hub supports written articles, PDF reports, and downloadable documents. Click below to upload your first publication.
+                {isAdmin ? adminCopy.emptyAdminDesc : adminCopy.emptyPublicDesc}
               </p>
-              <button
-                type="button"
-                className="btn-upload-blog"
-                onClick={() => setIsUploadModalOpen(true)}
-                style={{ margin: "0 auto" }}
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span>Upload Article, PDF, or Document</span>
-              </button>
+              {isAdmin && (
+                <button
+                  type="button"
+                  className="btn-upload-blog"
+                  onClick={() => setIsUploadModalOpen(true)}
+                  style={{ margin: "0 auto" }}
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                    <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span>{t("blog", "uploadButton", "+ Upload New Blog")}</span>
+                </button>
+              )}
             </div>
           ) : filteredPosts.length === 0 ? (
             <div className="blog-empty-state">
@@ -692,14 +818,16 @@ export default function Blog() {
                         </div>
 
                         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                          <button
-                            type="button"
-                            className="btn-delete-post"
-                            title="Delete this publication"
-                            onClick={() => handleDeletePost(post.id)}
-                          >
-                            Delete
-                          </button>
+                          {isAdmin && (
+                            <button
+                              type="button"
+                              className="btn-delete-post"
+                              title={adminCopy.deleteBtn}
+                              onClick={() => handleDeletePost(post.id)}
+                            >
+                              {adminCopy.deleteBtn}
+                            </button>
+                          )}
                           <button
                             type="button"
                             className="btn-read-link"
@@ -724,8 +852,8 @@ export default function Blog() {
           )}
         </section>
 
-        {/* Upload Modal ("New Blog Uploadable Format": Post, PDF, or Document) */}
-        {isUploadModalOpen && (
+        {/* Upload Modal ("New Blog Uploadable Format": Post, PDF, or Document - Admin only) */}
+        {isAdmin && isUploadModalOpen && (
           <div className="blog-modal-overlay" onClick={() => setIsUploadModalOpen(false)}>
             <div className="blog-modal-container" onClick={(e) => e.stopPropagation()}>
               <div className="blog-modal-header">
@@ -1250,6 +1378,56 @@ export default function Blog() {
                   )}
                 </div>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* Admin Login Modal */}
+        {isAdminModalOpen && (
+          <div className="blog-modal-overlay" onClick={() => setIsAdminModalOpen(false)}>
+            <div className="blog-modal-container" style={{ maxWidth: "440px" }} onClick={(e) => e.stopPropagation()}>
+              <div className="blog-modal-header">
+                <div>
+                  <h2>🔒 {adminCopy.adminModalTitle}</h2>
+                  <p>{adminCopy.adminModalSub}</p>
+                </div>
+                <button
+                  type="button"
+                  className="btn-close-modal"
+                  onClick={() => setIsAdminModalOpen(false)}
+                  aria-label="Close modal"
+                >
+                  ✕
+                </button>
+              </div>
+              <form className="blog-modal-body" onSubmit={handleAdminLogin}>
+                <div className="form-group">
+                  <label htmlFor="blogAdminPassword">{adminCopy.adminPasswordLabel}</label>
+                  <input
+                    id="blogAdminPassword"
+                    type="password"
+                    className="form-input"
+                    required
+                    autoFocus
+                    placeholder={adminCopy.adminPasswordPlaceholder}
+                    value={adminPassword}
+                    onChange={(e) => setAdminPassword(e.target.value)}
+                  />
+                </div>
+                {adminError && (
+                  <p role="alert" style={{ color: "#c0392b", fontSize: "13.5px", margin: "0 0 14px" }}>
+                    {adminError}
+                  </p>
+                )}
+                <div className="blog-modal-footer" style={{ padding: "14px 0 0", borderTop: "1px solid #ebe9e3" }}>
+                  <button type="button" className="btn-cancel" onClick={() => setIsAdminModalOpen(false)}>
+                    {t("blog", "btnCancel", "Cancel")}
+                  </button>
+                  <button type="submit" className="btn-publish" disabled={isLoggingIn}>
+                    {isLoggingIn ? adminCopy.adminVerifying : adminCopy.adminSignIn}
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
         )}

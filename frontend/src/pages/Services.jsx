@@ -2,7 +2,8 @@ import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import LanguageSelector from "../components/LanguageSelector.jsx";
-import { navCopy } from "../data/translations.js";
+import { navCopy, homeCopy, commonCopy } from "../data/translations.js";
+import { servicesPageCopy, homeExtraCopy } from "../data/pageTranslations.js";
 import "./Services.css";
 
 const SECTORS = [
@@ -68,6 +69,10 @@ export default function Services() {
   const containerRef = useRef(null);
   const { locale } = useLanguage();
   const nav = navCopy[locale] || navCopy.en;
+  const copy = servicesPageCopy[locale] || servicesPageCopy.en;
+  const home = homeCopy[locale] || homeCopy.en;
+  const homeExtra = homeExtraCopy[locale] || homeExtraCopy.en;
+  const common = commonCopy[locale] || commonCopy.en;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -611,26 +616,23 @@ export default function Services() {
           <div className="wrap page-hero-grid">
             <div>
               <p className="crumbs">
-                <a href="/">Home</a> / <span>Services</span>
+                <Link to="/">{nav.home}</Link> / <span>{nav.services}</span>
               </p>
               <h1>
                 <span className="line">
-                  <span>Services for every stage</span>
+                  <span>{copy.heroLine1}</span>
                 </span>
                 <span className="line">
-                  <span>of international growth.</span>
+                  <span>{copy.heroLine2}</span>
                 </span>
               </h1>
-              <p className="lede">
-                From the first scan of a new market to running local operations on your behalf, every service we offer is
-                connected with one theme: globalization.
-              </p>
+              <p className="lede">{copy.heroLede}</p>
               <div className="hero-ctas" style={{ display: "flex", gap: "14px", flexWrap: "wrap", marginTop: "24px" }}>
                 <a className="btn btn-primary magnet" href="#services">
-                  Our Services
+                  {copy.ctaServices}
                 </a>
                 <a className="btn btn-ghost magnet" href="#sectors">
-                  Industries &amp; Corridors
+                  {copy.ctaSectors}
                 </a>
               </div>
             </div>
@@ -720,14 +722,12 @@ export default function Services() {
           <div className="wrap">
             <div className="services-stages-head">
               <div>
-                <p className="kicker">What we do</p>
+                <p className="kicker">{copy.whatWeDoKicker}</p>
                 <h2 id="svcTitle" className="reveal-h">
-                  <span>How We Help Companies</span>
+                  <span>{copy.whatWeDoTitle}</span>
                 </h2>
               </div>
-              <p className="services-stages-sub">
-                We partner with companies as specialized cross-border advisors and local operating partners. Rather than a rigid sequence, each capability is an individual service you can engage based on your specific global expansion needs:
-              </p>
+              <p className="services-stages-sub">{copy.whatWeDoSub}</p>
             </div>
 
             <div className="services-stages-grid">
@@ -900,15 +900,12 @@ export default function Services() {
           <div className="wrap">
             <div className="sectors-head">
               <div>
-                <p className="kicker">Sector expertise</p>
+                <p className="kicker">{copy.sectorsKicker}</p>
                 <h2 className="reveal-h">
-                  <span>Industries where the corridor creates real opportunity.</span>
+                  <span>{copy.sectorsTitle}</span>
                 </h2>
               </div>
-              <p>
-                Our teams in India, Latin America and Silicon Valley bring hands-on experience across these sectors.
-                Select one to see how we help and where it travels.
-              </p>
+              <p>{copy.sectorsSub}</p>
             </div>
             <div className="sector-grid">
               <div className="sector-list auto" role="tablist" aria-label="Sectors" id="sectorList">
@@ -960,12 +957,12 @@ export default function Services() {
         <section className="cta" id="contact" data-milestone="">
           <div className="wrap">
             <p className="kicker" style={{ color: "#fff", opacity: 0.85 }}>
-              Contact Us
+              {homeExtra.ctaKicker}
             </p>
-            <h2>We help you build your international growth.</h2>
+            <h2>{copy.ctaTitle}</h2>
             <div className="contact-row">
               <a className="btn" href="mailto:info@thejaigroup.com">
-                Email us
+                {homeExtra.ctaEmailBtn}
               </a>
               <a className="contact-mail" href="mailto:info@thejaigroup.com">
                 info@thejaigroup.com
@@ -986,42 +983,42 @@ export default function Services() {
         <div className="wrap">
           <div className="footer-grid">
             <div>
-              <a className="logo" href="/">
+              <Link className="logo" to="/">
                 <b>The Jai Group</b>
-                <small>We help you build your international growth</small>
-              </a>
+                <small>{nav.tagline}</small>
+              </Link>
               <p style={{ margin: "20px 0 0" }}>
                 <a href="mailto:info@thejaigroup.com">info@thejaigroup.com</a>
               </p>
             </div>
             <div>
-              <h4>Company</h4>
+              <h4>{common.company}</h4>
               <ul>
                 <li>
-                  <a href="/about-us/">About Us</a>
+                  <Link to="/about-us">{nav.about}</Link>
                 </li>
                 <li>
-                  <a href="/services/">Services</a>
+                  <Link to="/services">{nav.services}</Link>
                 </li>
                 <li>
-                  <a href="/our-presence">Our Presence</a>
+                  <Link to="/our-presence">{nav.ourPresence}</Link>
                 </li>
                 <li>
                   <a href="/#accelerator">LATAM Accelerator</a>
                 </li>
                 <li>
-                  <a href="/blog/">Blog</a>
+                  <Link to="/blog">{nav.blog}</Link>
                 </li>
                 <li>
-                  <a href="/our-team/">Our Team</a>
+                  <Link to="/our-team">{nav.ourTeam}</Link>
                 </li>
                 <li>
-                  <a href="/contact-us">Contact Us</a>
+                  <Link to="/contact-us">{nav.contactUs}</Link>
                 </li>
               </ul>
             </div>
             <div>
-              <h4>Permanent Offices</h4>
+              <h4>{home.permOffices}</h4>
               <ul>
                 <li>Chennai, India</li>
                 <li>São Paulo, Brazil</li>
@@ -1030,7 +1027,7 @@ export default function Services() {
               </ul>
             </div>
             <div>
-              <h4>Partner Network</h4>
+              <h4>{home.partnerNetwork}</h4>
               <ul>
                 <li>South America</li>
                 <li>Central America</li>
@@ -1041,9 +1038,9 @@ export default function Services() {
             </div>
           </div>
           <div className="footer-meta">
-            <span>© <span id="servicesYear"></span> The Jai Group</span>
+            <span>© <span id="servicesYear"></span> The Jai Group. {common.rights}</span>
             <a href="#contact" style={{ textDecoration: "none" }}>
-              Contact Us
+              {nav.contactUs}
             </a>
           </div>
         </div>

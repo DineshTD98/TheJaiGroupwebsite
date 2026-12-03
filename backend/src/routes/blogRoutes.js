@@ -1,7 +1,36 @@
+import crypto from "node:crypto";
 import express from "express";
 import Blog from "../models/Blog.js";
 
 const router = express.Router();
+
+function getAdminPassword() {
+  return process.env.BLOG_ADMIN_PASSWORD || "JaiGroupAdmin2026";
+}
+
+function createAdminToken(password) {
+  const secret = process.env.BLOG_ADMIN_SECRET || password;
+  return crypto.createHmac("sha256", secret).update(`thejaigroup-blog-admin:${password}`).digest("hex");
+}
+
+function isValidAdminToken(token) {
+  if (!token || typeof token !== "string") return false;
+  const expected = createAdminToken(getAdminPassword());
+  const providedBuf = Buffer.from(token);
+  const expectedBuf = Buffer.from(expected);
+  if (providedBuf.length !== expectedBuf.length) return false;
+  return crypto.timingSafeEqual(providedBuf, expectedBuf);
+}
+
+function requireBlogAdmin(req, res, next) {
+  const token = req.headers["x-admin-token"];
+  if (!isValidAdminToken(token)) {
+    return res.status(401).json({
+      message: "Admin authorization required to upload or delete blog publications.",
+    });
+  }
+  return next();
+}
 
 const serializeBlog = (doc) => ({
   id: doc._id.toString(),
@@ -29,6 +58,31 @@ const serializeBlog = (doc) => ({
   createdAt: doc.createdAt,
 });
 
+router.post("/admin-login", (req, res) => {
+  const password = req.body?.password;
+  const expected = getAdminPassword();
+  if (!password || typeof password !== "string") {
+    return res.status(400).json({ message: "Admin password is required." });
+  }
+  const providedBuf = Buffer.from(password);
+  const expectedBuf = Buffer.from(expected);
+  if (providedBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(providedBuf, expectedBuf)) {
+    return res.status(401).json({ message: "Invalid admin password." });
+  }
+  return res.json({
+    authorized: true,
+    token: createAdminToken(expected),
+  });
+});
+
+router.get("/admin-verify", (req, res) => {
+  const token = req.headers["x-admin-token"];
+  if (!isValidAdminToken(token)) {
+    return res.status(401).json({ authorized: false });
+  }
+  return res.json({ authorized: true });
+});
+
 router.get("/", async (_req, res) => {
   try {
     const posts = await Blog.find().sort({ createdAt: -1 });
@@ -39,7 +93,7 @@ router.get("/", async (_req, res) => {
   }
 });
 
-router.post("/", async (req, res) => {
+router.post("/", requireBlogAdmin, async (req, res) => {
   try {
     const {
       title,
@@ -109,7 +163,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", requireBlogAdmin, async (req, res) => {
   try {
     const deleted = await Blog.findByIdAndDelete(req.params.id);
     if (!deleted) {

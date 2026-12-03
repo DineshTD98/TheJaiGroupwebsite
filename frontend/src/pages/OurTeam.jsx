@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import ServiceLayout from "../components/ServiceLayout.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
+import { navCopy } from "../data/translations.js";
+import { teamPageCopy } from "../data/pageTranslations.js";
 import "./OurTeam.css";
 import bannerImage from "../assets/bruno-cervera-923_XGZsOlU-unsplash.jpg";
 import rakeshPhoto from "../assets/ourteampictures/Rakesh.jpeg";
@@ -131,7 +134,7 @@ const ALUMNI = [
   },
 ];
 
-function TeamMemberCard({ member }) {
+function TeamMemberCard({ member, copy }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -169,14 +172,14 @@ function TeamMemberCard({ member }) {
           onClick={() => setOpen(!open)}
           aria-expanded={open}
         >
-          <span>{open ? "Hide Bio & Credentials" : "View Bio & Credentials"}</span>
+          <span>{open ? copy.hideBio : copy.viewBio}</span>
           <span>{open ? "−" : "+"}</span>
         </button>
 
         {open && (
           <div className="team-card-details">
             <div className="team-detail-block">
-              <h4>Academic Background</h4>
+              <h4>{copy.academicTitle}</h4>
               <ul>
                 {member.academic.map((line, idx) => (
                   <li key={idx}>{line}</li>
@@ -185,7 +188,7 @@ function TeamMemberCard({ member }) {
             </div>
 
             <div className="team-detail-block">
-              <h4>Relevant Experience</h4>
+              <h4>{copy.experienceTitle}</h4>
               <ul>
                 {member.experience.map((line, idx) => (
                   <li key={idx}>{line}</li>
@@ -200,6 +203,10 @@ function TeamMemberCard({ member }) {
 }
 
 export default function OurTeam() {
+  const { locale } = useLanguage();
+  const nav = navCopy[locale] || navCopy.en;
+  const copy = teamPageCopy[locale] || teamPageCopy.en;
+
   return (
     <ServiceLayout currentService="team">
       {/* Hero Banner */}
@@ -208,28 +215,25 @@ export default function OurTeam() {
         <div className="team-hero-overlay" />
         <div className="wrap team-hero-content">
           <nav className="team-crumbs" aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
+            <Link to="/">{nav.home}</Link>
             <span className="sep">/</span>
-            <span className="active">Our Team</span>
+            <span className="active">{nav.ourTeam}</span>
           </nav>
 
           <span className="region-badge" style={{ color: "#ffb191", background: "rgba(250, 100, 38, 0.22)", border: "1px solid rgba(250, 100, 38, 0.45)" }}>
-            Leadership &amp; Advisory Bench
+            {copy.badge}
           </span>
 
-          <h1>Our Leadership &amp; Advisory Team</h1>
+          <h1>{copy.heroTitle}</h1>
 
-          <p className="team-hero-lede">
-            Our team includes seasoned consultants, cross-border negotiators, and industry specialists
-            with decades of collective on-the-ground experience across India, Latin America, and the United States.
-          </p>
+          <p className="team-hero-lede">{copy.heroLede}</p>
 
           <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
             <a href="#leadership-team" className="btn btn-primary">
-              View Team Members
+              {copy.viewMembers}
             </a>
             <a href="#alumni-network" className="btn btn-ghost" style={{ background: "rgba(255,255,255,0.12)", color: "#fff", borderColor: "rgba(255,255,255,0.4)" }}>
-              Alumni Network
+              {copy.alumniBtn}
             </a>
           </div>
         </div>
@@ -238,17 +242,17 @@ export default function OurTeam() {
       {/* Leadership Team Grid */}
       <section className="section" id="leadership-team" style={{ background: "#fff" }}>
         <div className="wrap">
-          <p className="kicker">Core Leadership &amp; Experts</p>
+          <p className="kicker">{copy.coreKicker}</p>
           <div style={{ maxWidth: "800px", marginBottom: "40px" }}>
-            <h2>Seasoned Executives with In-Market Experience</h2>
+            <h2>{copy.coreTitle}</h2>
             <p style={{ fontSize: "17px", color: "var(--nav-grey)", margin: "14px 0 0" }}>
-              Our senior advisors combine rigorous Tier-1 management consulting methodologies with deep operational fluency in regional hubs:
+              {copy.coreSub}
             </p>
           </div>
 
           <div className="team-grid">
             {TEAM.map((member) => (
-              <TeamMemberCard key={member.name} member={member} />
+              <TeamMemberCard key={member.name} member={member} copy={copy} />
             ))}
           </div>
         </div>
@@ -257,11 +261,11 @@ export default function OurTeam() {
       {/* Alumni Network */}
       <section className="section alumni-sec" id="alumni-network">
         <div className="wrap">
-          <p className="kicker">Alumni Network</p>
+          <p className="kicker">{copy.alumniKicker}</p>
           <div style={{ maxWidth: "800px", marginBottom: "40px" }}>
-            <h2>Former Consultants &amp; Specialists</h2>
+            <h2>{copy.alumniTitle}</h2>
             <p style={{ fontSize: "16.5px", color: "var(--nav-grey)", margin: "12px 0 0" }}>
-              Professionals who contributed significantly to our client engagements across healthcare, manufacturing, and analytics:
+              {copy.alumniSub}
             </p>
           </div>
 
@@ -275,7 +279,7 @@ export default function OurTeam() {
 
                 <div style={{ fontSize: "14px", lineHeight: "1.7", color: "#555", display: "flex", flexDirection: "column", gap: "14px", marginTop: "12px" }}>
                   <div>
-                    <strong style={{ color: "var(--heading)", display: "block", marginBottom: "4px" }}>Background:</strong>
+                    <strong style={{ color: "var(--heading)", display: "block", marginBottom: "4px" }}>{copy.backgroundLabel}</strong>
                     <ul style={{ paddingLeft: "18px", margin: 0 }}>
                       {alum.academic.map((line, idx) => (
                         <li key={idx}>{line}</li>
@@ -284,7 +288,7 @@ export default function OurTeam() {
                   </div>
 
                   <div>
-                    <strong style={{ color: "var(--heading)", display: "block", marginBottom: "4px" }}>Experience:</strong>
+                    <strong style={{ color: "var(--heading)", display: "block", marginBottom: "4px" }}>{copy.experienceLabel}</strong>
                     <ul style={{ paddingLeft: "18px", margin: 0 }}>
                       {alum.experience.map((line, idx) => (
                         <li key={idx}>{line}</li>
@@ -303,12 +307,10 @@ export default function OurTeam() {
       {/* Call to Action */}
       <section className="cta-sec">
         <div className="wrap cta-box">
-          <h2>Partner with Our Advisory Leaders</h2>
-          <p>
-            Connect directly with Rakesh, Giancarlo, Sandor, Bruno, Volker, and our specialized regional teams for strategic advice on your cross-border roadmap.
-          </p>
+          <h2>{copy.ctaTitle}</h2>
+          <p>{copy.ctaSub}</p>
           <a href="mailto:info@thejaigroup.com" className="btn btn-primary">
-            Schedule a Leadership Discussion
+            {copy.ctaBtn}
           </a>
         </div>
       </section>

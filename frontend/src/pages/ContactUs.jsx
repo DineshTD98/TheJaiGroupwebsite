@@ -2,6 +2,9 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import ServiceLayout from "../components/ServiceLayout.jsx";
 import apiClient, { getApiErrorMessage } from "../api/client.js";
+import { useLanguage } from "../context/LanguageContext.jsx";
+import { contactCopy, navCopy } from "../data/translations.js";
+import { contactPageCopy } from "../data/pageTranslations.js";
 import "./ContactUs.css";
 import bannerImage from "../assets/contactusimage.avif";
 
@@ -61,6 +64,10 @@ const PRESENCE_TABS = [
 ];
 
 export default function ContactUs() {
+  const { locale } = useLanguage();
+  const nav = navCopy[locale] || navCopy.en;
+  const cCopy = contactCopy[locale] || contactCopy.en;
+  const copy = contactPageCopy[locale] || contactPageCopy.en;
   const [activeTab, setActiveTab] = useState("brazil");
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -103,28 +110,25 @@ export default function ContactUs() {
         <div className="contact-hero-overlay" />
         <div className="wrap contact-hero-content">
           <nav className="contact-crumbs" aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
+            <Link to="/">{nav.home}</Link>
             <span className="sep">/</span>
-            <span className="active">Contact Us</span>
+            <span className="active">{cCopy.banner}</span>
           </nav>
 
           <span className="region-badge" style={{ color: "#ffb191", background: "rgba(250, 100, 38, 0.22)", border: "1px solid rgba(250, 100, 38, 0.45)" }}>
-            Direct Engagement &amp; Global Inquiries
+            {copy.badge}
           </span>
 
-          <h1>Contact The Jai Group</h1>
+          <h1>{copy.heroTitle}</h1>
 
-          <p className="contact-hero-lede">
-            We help you build your international growth across India, Latin America, and the United States.
-            Reach out to our partners for strategic advisory or transactional discussions.
-          </p>
+          <p className="contact-hero-lede">{copy.heroLede}</p>
 
           <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
             <a href="#inquiry-form" className="btn btn-primary">
-              Send an Inquiry
+              {copy.sendInquiryBtn}
             </a>
             <a href="#office-locations" className="btn btn-ghost" style={{ background: "rgba(255,255,255,0.12)", color: "#fff", borderColor: "rgba(255,255,255,0.4)" }}>
-              View Office Locations &amp; Maps
+              {copy.viewLocationsBtn}
             </a>
           </div>
         </div>
@@ -137,16 +141,13 @@ export default function ContactUs() {
             {/* Left: Contact Information & Hubs */}
             <div className="contact-info-col">
               <div className="contact-info-card">
-                <p className="kicker">Get In Touch</p>
-                <h3>Strategic Discussions &amp; Advisory</h3>
-                <p>
-                  Whether you are planning market entry, sourcing joint venture partners, or setting up
-                  local corporate subsidiaries, our leadership team provides direct senior guidance.
-                </p>
+                <p className="kicker">{copy.infoKicker}</p>
+                <h3>{copy.infoTitle}</h3>
+                <p>{copy.infoDesc}</p>
 
                 <div style={{ marginTop: "20px" }}>
                   <span style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: ".1em", color: "#888", fontWeight: "700", display: "block", marginBottom: "6px" }}>
-                    General &amp; Advisory Email
+                    {copy.emailLabel}
                   </span>
                   <a href="mailto:info@thejaigroup.com" className="contact-direct-link">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="18" height="18">
@@ -159,8 +160,8 @@ export default function ContactUs() {
               </div>
 
               <div className="contact-info-card">
-                <h3>Regional Anchor Hubs</h3>
-                <p>Direct telephone lines to our principal regional offices:</p>
+                <h3>{copy.hubsTitle}</h3>
+                <p>{copy.hubsSub}</p>
 
                 <div className="contact-offices-mini">
                   <div className="office-mini-item">
@@ -192,10 +193,8 @@ export default function ContactUs() {
 
             {/* Right: Interactive Inquiry Form */}
             <div className="contact-form-box">
-              <h2>Send Us a Message</h2>
-              <p className="form-intro">
-                Fill in the details below and a managing partner will respond within 24 business hours.
-              </p>
+              <h2>{copy.formTitle}</h2>
+              <p className="form-intro">{copy.formIntro}</p>
 
               {submitted ? (
                 <div className="contact-success-box">
@@ -204,10 +203,9 @@ export default function ContactUs() {
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
                   </div>
-                  <h3>Thank you for reaching out!</h3>
+                  <h3>{copy.successTitle}</h3>
                   <p>
-                    Your message has been received. Our leadership team will review your inquiry
-                    and get back to you shortly at <strong>{form.email || "your email"}</strong>.
+                    {copy.successBody} <strong>{form.email || "your email"}</strong>.
                   </p>
                   <button
                     type="button"
@@ -225,7 +223,7 @@ export default function ContactUs() {
                       });
                     }}
                   >
-                    Send Another Message
+                    {copy.sendAnother}
                   </button>
                 </div>
               ) : (
@@ -237,14 +235,14 @@ export default function ContactUs() {
                   )}
                   <div className="form-group">
                     <label htmlFor="name">
-                      Full Name <span className="req">*</span>
+                      {copy.labelName} <span className="req">*</span>
                     </label>
                     <input
                       id="name"
                       name="name"
                       type="text"
                       required
-                      placeholder="e.g. John Doe"
+                      placeholder={cCopy.placeholders.name}
                       value={form.name}
                       onChange={handleChange}
                     />
@@ -252,33 +250,33 @@ export default function ContactUs() {
 
                   <div className="form-group">
                     <label htmlFor="email">
-                      Corporate Email <span className="req">*</span>
+                      {copy.labelEmail} <span className="req">*</span>
                     </label>
                     <input
                       id="email"
                       name="email"
                       type="email"
                       required
-                      placeholder="john.doe@company.com"
+                      placeholder={cCopy.placeholders.email}
                       value={form.email}
                       onChange={handleChange}
                     />
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="company">Company / Organization</label>
+                    <label htmlFor="company">{copy.labelCompany}</label>
                     <input
                       id="company"
                       name="company"
                       type="text"
-                      placeholder="e.g. Acme Industrial Group"
+                      placeholder={cCopy.placeholders.company}
                       value={form.company}
                       onChange={handleChange}
                     />
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="corridor">Corridor of Interest</label>
+                    <label htmlFor="corridor">{copy.labelCorridor}</label>
                     <select
                       id="corridor"
                       name="corridor"
@@ -295,12 +293,12 @@ export default function ContactUs() {
                   </div>
 
                   <div className="form-group form-field-full">
-                    <label htmlFor="subject">Subject</label>
+                    <label htmlFor="subject">{copy.labelSubject}</label>
                     <input
                       id="subject"
                       name="subject"
                       type="text"
-                      placeholder="e.g. Market Expansion Feasibility Assessment"
+                      placeholder={cCopy.placeholders.subject}
                       value={form.subject}
                       onChange={handleChange}
                     />
@@ -308,13 +306,13 @@ export default function ContactUs() {
 
                   <div className="form-group form-field-full">
                     <label htmlFor="message">
-                      Your Message <span className="req">*</span>
+                      {copy.labelMessage} <span className="req">*</span>
                     </label>
                     <textarea
                       id="message"
                       name="message"
                       required
-                      placeholder="Tell us about your organization's goals, geographic interest, and timeline..."
+                      placeholder={cCopy.placeholders.message}
                       value={form.message}
                       onChange={handleChange}
                     />
@@ -327,7 +325,7 @@ export default function ContactUs() {
                       style={{ padding: "14px 32px" }}
                       disabled={isSubmitting}
                     >
-                      {isSubmitting ? "Sending..." : "Send Message →"}
+                      {isSubmitting ? cCopy.sending : `${cCopy.send} →`}
                     </button>
                     <span className="privacy-note">
                       We treat all corporate communications under strict confidentiality standards.
@@ -343,11 +341,11 @@ export default function ContactUs() {
       {/* Office Locations & Interactive Maps */}
       <section className="section contact-maps-sec" id="office-locations">
         <div className="wrap">
-          <p className="kicker">Permanent Offices &amp; Locations</p>
+          <p className="kicker">{copy.locationsKicker}</p>
           <div style={{ maxWidth: "800px", marginBottom: "32px" }}>
-            <h2>Find Us in Key Economic Centers</h2>
+            <h2>{copy.locationsTitle}</h2>
             <p style={{ fontSize: "17px", color: "var(--nav-grey)", margin: "14px 0 0" }}>
-              Explore our permanent regional presence across Brazil, the United States, India, and Mexico:
+              {copy.locationsSub}
             </p>
           </div>
 

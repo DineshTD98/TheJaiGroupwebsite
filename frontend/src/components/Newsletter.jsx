@@ -1,7 +1,11 @@
 import { useState } from "react";
 import apiClient, { getApiErrorMessage } from "../api/client.js";
+import { useLanguage } from "../context/LanguageContext.jsx";
+import { newsletterCopy } from "../data/pageTranslations.js";
 
 export default function Newsletter() {
+  const { locale } = useLanguage();
+  const copy = newsletterCopy[locale] || newsletterCopy.en;
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState("");
@@ -28,10 +32,10 @@ export default function Newsletter() {
     <section className="bg-jai-dark text-white py-8 border-b border-white/10">
       <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <h2 className="text-sm font-semibold uppercase tracking-[0.15em] whitespace-nowrap">
-          Subscribe to our Newsletter
+          {copy.heading}
         </h2>
         {submitted ? (
-          <p className="text-sm text-gray-300" role="status">Thanks — you're on the list.</p>
+          <p className="text-sm text-gray-300" role="status">{copy.thanks}</p>
         ) : (
           <>
             <form onSubmit={handleSubmit} className="flex w-full max-w-md md:max-w-none md:w-auto">
@@ -48,7 +52,7 @@ export default function Newsletter() {
               <input
                 type="email"
                 required
-                placeholder="Your email address"
+                placeholder={copy.placeholder}
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 className="flex-1 md:w-72 px-4 py-2.5 text-sm text-gray-900 bg-white outline-none"
@@ -58,7 +62,7 @@ export default function Newsletter() {
                 disabled={isSubmitting}
                 className="px-6 py-2.5 bg-jai-orange hover:bg-[#d0681c] transition-colors text-sm font-semibold uppercase whitespace-nowrap"
               >
-                {isSubmitting ? "Sending..." : "Sign up"}
+                {isSubmitting ? copy.sending : copy.button}
               </button>
             </form>
             {error && <p className="text-sm text-red-300" role="alert">{error}</p>}
