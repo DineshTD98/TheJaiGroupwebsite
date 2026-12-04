@@ -5,11 +5,13 @@ The Express API stores blog posts, contact inquiries, and newsletter subscriptio
 ## Setup
 
 1. Run `cp backend/.env.example backend/.env` from the repository root.
-2. Set `MONGODB_URI` and a strong `ADMIN_PASSWORD` in `.env`.
+2. Set `MONGODB_URI` and a strong `ADMIN_PASSWORD` in `.env` for the first startup.
 3. Keep `.env` private; never put these values in frontend environment variables or commit them.
 4. From the repository root, run `npm run install:all`, then `npm run dev:backend`.
 
 The server listens on port `5001` by default. `FRONTEND_URL` is a comma-separated allowlist of browser origins and defaults to `http://localhost:5173`.
+
+On first startup, the backend hashes `ADMIN_PASSWORD` with scrypt and stores the hash in MongoDB's `admincredentials` collection. After confirming admin login works, remove `ADMIN_PASSWORD` from `.env`; future startups use the stored hash. The plaintext password is never stored in MongoDB.
 
 ## Routes
 

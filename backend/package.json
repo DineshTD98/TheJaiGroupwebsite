@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "build": "node --check src/server.js && node --check src/app.js && node --check src/models/Blog.js && node --check src/models/ContactInquiry.js && node --check src/models/NewsletterSubscriber.js && node --check src/routes/blogRoutes.js && node --check src/routes/contactRoutes.js && node --check src/routes/newsletterRoutes.js && node --check src/routes/requireAdmin.js",
+    "build": "node --check src/server.js && node --check src/app.js && node --check src/auth/adminPassword.js && node --check src/models/AdminCredential.js && node --check src/models/Blog.js && node --check src/models/ContactInquiry.js && node --check src/models/NewsletterSubscriber.js && node --check src/routes/blogRoutes.js && node --check src/routes/contactRoutes.js && node --check src/routes/newsletterRoutes.js && node --check src/routes/requireAdmin.js",
     "test": "node --test"
   },
   "dependencies": {

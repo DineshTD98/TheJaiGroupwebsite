@@ -1,9 +1,11 @@
 import "dotenv/config";
 import mongoose from "mongoose";
+import { hashAdminPassword } from "./auth/adminPassword.js";
 import { createApp } from "./app.js";
+import AdminCredential from "./models/AdminCredential.js";
 
 async function startServer() {
-  const missingConfig = ["MONGODB_URI", "ADMIN_PASSWORD"].filter(
+  const missingConfig = ["MONGODB_URI"].filter(
     (key) => !process.env[key]?.trim(),
   );
   if (missingConfig.length) {
@@ -19,6 +21,23 @@ async function startServer() {
   `MongoDB connected: ${mongoose.connection.host}/${mongoose.connection.name}`
 
 );
+
+  await AdminCredential.init();
+  const adminExists = await AdminCredential.exists({ username: "admin" }).exec();
+  if (!adminExists) {
+    const initialPassword = process.env.ADMIN_PASSWORD;
+    if (!initialPassword?.trim()) {
+      throw new Error(
+        "No admin credential exists in MongoDB. Set ADMIN_PASSWORD once to initialize it.",
+      );
+    }
+    await AdminCredential.create({
+      username: "admin",
+      passwordHash: await hashAdminPassword(initialPassword),
+    });
+    console.log("Initialized the admin credential in MongoDB using a password hash");
+  }
+  delete process.env.ADMIN_PASSWORD;
 
   const port = Number(process.env.PORT) || 5001;
   const server = createApp().listen(port, () => {

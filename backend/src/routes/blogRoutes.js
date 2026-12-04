@@ -1,33 +1,23 @@
-import crypto from "node:crypto";
 import express from "express";
 import mongoose from "mongoose";
+import { verifyAdminPassword } from "../auth/adminPassword.js";
+import AdminCredential from "../models/AdminCredential.js";
 import Blog from "../models/Blog.js";
 import { createAdminToken, requireAdmin } from "./requireAdmin.js";
 
 const router = express.Router();
-
-function passwordsMatch(provided, expected) {
-  const providedBuffer = Buffer.from(provided);
-  const expectedBuffer = Buffer.from(expected);
-  return (
-    providedBuffer.length === expectedBuffer.length &&
-    crypto.timingSafeEqual(providedBuffer, expectedBuffer)
-  );
-}
 
 function serializeBlog(blog) {
   const record = blog.toObject({ versionKey: false });
   return { ...record, id: record._id.toString(), _id: undefined };
 }
 
-router.post("/admin-login", (req, res) => {
+router.post("/admin-login", async (req, res) => {
   const { password } = req.body || {};
-  const expectedPassword = process.env.ADMIN_PASSWORD;
-  if (!expectedPassword) {
-    res.status(503).json({ message: "Admin login is not configured" });
-    return;
-  }
-  if (typeof password !== "string" || !passwordsMatch(password, expectedPassword)) {
+  const credential = await AdminCredential.findOne({ username: "admin" })
+    .select("+passwordHash")
+    .exec();
+  if (!credential || !(await verifyAdminPassword(password, credential.passwordHash))) {
     res.status(401).json({ message: "Invalid admin password" });
     return;
   }

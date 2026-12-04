@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { after, before, test } from "node:test";
 import { createApp } from "../src/app.js";
+import { hashAdminPassword, verifyAdminPassword } from "../src/auth/adminPassword.js";
+import { createAdminToken } from "../src/routes/requireAdmin.js";
 
 let server;
 let origin;
@@ -24,27 +26,20 @@ test("admin route uses the /tjg namespace", async () => {
   assert.deepEqual(await response.json(), { message: "A valid admin token is required" });
 });
 
-test("admin login issues a token accepted by protected /tjg routes", async () => {
-  const previousPassword = process.env.ADMIN_PASSWORD;
-  process.env.ADMIN_PASSWORD = "test-admin-password";
-  try {
-    const login = await fetch(`${origin}/tjg/blogs/admin-login`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ password: "test-admin-password" }),
-    });
-    assert.equal(login.status, 200);
-    const { token } = await login.json();
-    assert.equal(typeof token, "string");
+test("admin token authorizes protected /tjg routes", async () => {
+  const token = createAdminToken();
+  const response = await fetch(`${origin}/tjg/blogs/admin-verify`, {
+    headers: { "x-admin-token": token },
+  });
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { authenticated: true });
+});
 
-    const verification = await fetch(`${origin}/tjg/blogs/admin-verify`, {
-      headers: { "x-admin-token": token },
-    });
-    assert.equal(verification.status, 200);
-    assert.deepEqual(await verification.json(), { authenticated: true });
-  } finally {
-    if (previousPassword === undefined) delete process.env.ADMIN_PASSWORD;
-    else process.env.ADMIN_PASSWORD = previousPassword;
-  }
+test("admin password is stored as a salted hash", async () => {
+  const password = "test-admin-password";
+  const hash = await hashAdminPassword(password);
+  assert.notEqual(hash, password);
+  assert.equal(await verifyAdminPassword(password, hash), true);
+  assert.equal(await verifyAdminPassword("wrong-password", hash), false);
 });
 
