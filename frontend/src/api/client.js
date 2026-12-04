@@ -1,11 +1,7 @@
 import axios from "axios";
 
 function normalizeBaseUrl(rawUrl) {
-  const trimmed = (rawUrl || "").trim().replace(/\/+$/, "");
-  if (!trimmed || trimmed === "/api") {
-    return "";
-  }
-  return trimmed.replace(/\/api$/, "");
+  return (rawUrl || "").trim().replace(/\/+$/, "");
 }
 
 const apiClient = axios.create({

@@ -72,7 +72,7 @@ export default function Admin() {
     if (!adminToken || adminToken === "local-admin-mode") return;
     let cancelled = false;
     apiClient
-      .get("/api/blogs/admin-verify", {
+      .get("/TJG/blogs/admin-verify", {
         headers: { "x-admin-token": adminToken },
       })
       .catch((err) => {
@@ -89,9 +89,9 @@ export default function Admin() {
   const loadAdminData = async () => {
     try {
       const [blogsRes, contactRes, newsletterRes] = await Promise.allSettled([
-        apiClient.get("/api/blogs"),
-        apiClient.get("/api/contact"),
-        apiClient.get("/api/newsletter"),
+        apiClient.get("/TJG/blogs"),
+        apiClient.get("/TJG/contact"),
+        apiClient.get("/TJG/newsletter"),
       ]);
       if (blogsRes.status === "fulfilled" && Array.isArray(blogsRes.value.data)) {
         setPosts(blogsRes.value.data);
@@ -137,9 +137,9 @@ export default function Admin() {
     if (!adminPassword.trim()) return;
     setIsLoggingIn(true);
     setAdminError("");
-    const expectedLocal = import.meta.env.VITE_BLOG_ADMIN_PASSWORD || "TJG@2026";
+    const expectedLocal = import.meta.env.VITE_BLOG_ADMIN_PASSWORD;
     try {
-      const { data } = await apiClient.post("/api/blogs/admin-login", {
+      const { data } = await apiClient.post("/TJG/blogs/admin-login", {
         password: adminPassword,
       });
       if (data?.token) {
@@ -147,7 +147,7 @@ export default function Admin() {
         setAdminToken(data.token);
         sessionStorage.setItem(ADMIN_TOKEN_KEY, data.token);
         setAdminPassword("");
-      } else if (adminPassword === expectedLocal) {
+      } else if (expectedLocal && adminPassword === expectedLocal) {
         setApiUnavailable(true);
         setAdminToken("local-admin-mode");
         sessionStorage.setItem(ADMIN_TOKEN_KEY, "local-admin-mode");
@@ -159,7 +159,7 @@ export default function Admin() {
       const status = err?.response?.status;
       if (status === 401) {
         setAdminError(getApiErrorMessage(err, "Invalid admin password."));
-      } else if (adminPassword === expectedLocal) {
+      } else if (expectedLocal && adminPassword === expectedLocal) {
         // Allow local admin mode when no remote API is available.
         setApiUnavailable(true);
         setAdminToken("local-admin-mode");
@@ -296,7 +296,7 @@ export default function Admin() {
     setIsPublishing(true);
     let savedPost = null;
     try {
-      const { data } = await apiClient.post("/api/blogs", payload, {
+      const { data } = await apiClient.post("/TJG/blogs", payload, {
         headers: { "x-admin-token": adminToken },
       });
       savedPost = data;
@@ -345,7 +345,7 @@ export default function Admin() {
     if (!window.confirm(t("blog", "confirmDelete", "Are you sure you want to delete this post?"))) return;
     if (/^[0-9a-fA-F]{24}$/.test(id)) {
       try {
-        await apiClient.delete(`/api/blogs/${id}`, {
+        await apiClient.delete(`/TJG/blogs/${id}`, {
           headers: { "x-admin-token": adminToken },
         });
       } catch (err) {

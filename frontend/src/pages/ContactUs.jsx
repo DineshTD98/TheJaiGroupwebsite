@@ -93,7 +93,7 @@ export default function ContactUs() {
     setIsSubmitting(true);
     setSubmitError("");
     try {
-      await apiClient.post("/api/contact", form);
+      await apiClient.post("/TJG/contact", form);
       setSubmitted(true);
     } catch (error) {
       setSubmitError(getApiErrorMessage(error, "Unable to send your inquiry. Please try again."));

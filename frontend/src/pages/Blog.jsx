@@ -68,7 +68,7 @@ export default function Blog() {
   useEffect(() => {
     let cancelled = false;
     apiClient
-      .get("/api/blogs")
+      .get("/TJG/blogs")
       .then(({ data }) => {
         if (!cancelled && Array.isArray(data)) {
           setPosts(data);

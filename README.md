@@ -1,12 +1,13 @@
 # Thejai Group Website
 
-React/Vite frontend for Thejai Group's website.
+React/Vite frontend and Express/MongoDB backend for Thejai Group's website.
 
 ## Project Structure
 
 ```
 thejaigroupwebsite/
 ├── frontend/     # React + Vite website
+├── backend/      # Express + MongoDB API
 └── package.json  # Root scripts
 ```
 
@@ -15,7 +16,7 @@ thejaigroupwebsite/
 ### Install dependencies
 
 ```bash
-npm run install:frontend
+npm run install:all
 ```
 
 ### Run development servers
@@ -25,10 +26,18 @@ npm run install:frontend
 npm run dev:frontend
 ```
 
+**Backend** (http://localhost:5001):
+```bash
+npm run dev:backend
+```
+
 ### Build for production
 
 ```bash
 npm run build:frontend
+npm run build:backend
 ```
 
-The website does not include an API server. Contact inquiries, newsletter subscriptions, and remote blog/admin features require a separately hosted API. Set `VITE_API_URL` in the frontend environment to that API's origin, or configure the hosting platform to route `/api` requests to it. Blog content saved in local browser mode is stored only in that browser.
+Run `cp backend/.env.example backend/.env`, then set `MONGODB_URI` and `ADMIN_PASSWORD` in `backend/.env`. Keep those values server-side; never put the MongoDB URI or admin password in frontend environment variables. Start both development servers with `npm run dev:frontend` and `npm run dev:backend`.
+
+The backend exposes its routes under `/TJG` (for example, `GET /TJG/blogs` and `POST /TJG/contact`). The Vite development server proxies `/TJG` to the backend. In production, set `VITE_API_URL` to the API origin or route `/TJG` requests to the backend through your hosting platform.
