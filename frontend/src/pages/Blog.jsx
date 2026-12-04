@@ -43,7 +43,7 @@ export default function Blog() {
   const { t, locale } = useLanguage();
   const adminCopy = adminBlogCopy[locale] || adminBlogCopy.en;
 
-  // Load cached posts first, then hydrate from backend MongoDB Atlas
+  // Load cached posts first, then hydrate from the remote API when available.
   const [posts, setPosts] = useState(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
@@ -80,7 +80,7 @@ export default function Blog() {
         }
       })
       .catch(() => {
-        // Keep localStorage fallback if backend API is unavailable
+        // Keep the localStorage fallback if the remote API is unavailable.
       });
     return () => {
       cancelled = true;

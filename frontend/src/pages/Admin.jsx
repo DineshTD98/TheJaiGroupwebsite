@@ -66,7 +66,7 @@ export default function Admin() {
     isUserUploaded: true,
   });
 
-  const [backendOffline, setBackendOffline] = useState(false);
+  const [apiUnavailable, setApiUnavailable] = useState(false);
 
   useEffect(() => {
     if (!adminToken || adminToken === "local-admin-mode") return;
@@ -95,9 +95,9 @@ export default function Admin() {
       ]);
       if (blogsRes.status === "fulfilled" && Array.isArray(blogsRes.value.data)) {
         setPosts(blogsRes.value.data);
-        setBackendOffline(false);
+        setApiUnavailable(false);
       } else {
-        setBackendOffline(true);
+        setApiUnavailable(true);
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
           const parsed = JSON.parse(stored);
@@ -112,7 +112,7 @@ export default function Admin() {
       }
     } catch (err) {
       console.warn("Error loading admin data:", err);
-      setBackendOffline(true);
+      setApiUnavailable(true);
     }
   };
 
@@ -143,12 +143,12 @@ export default function Admin() {
         password: adminPassword,
       });
       if (data?.token) {
-        setBackendOffline(false);
+        setApiUnavailable(false);
         setAdminToken(data.token);
         sessionStorage.setItem(ADMIN_TOKEN_KEY, data.token);
         setAdminPassword("");
       } else if (adminPassword === expectedLocal) {
-        setBackendOffline(true);
+        setApiUnavailable(true);
         setAdminToken("local-admin-mode");
         sessionStorage.setItem(ADMIN_TOKEN_KEY, "local-admin-mode");
         setAdminPassword("");
@@ -160,8 +160,8 @@ export default function Admin() {
       if (status === 401) {
         setAdminError(getApiErrorMessage(err, "Invalid admin password."));
       } else if (adminPassword === expectedLocal) {
-        // Backend is not running or unreachable — allow local admin mode so uploads still work
-        setBackendOffline(true);
+        // Allow local admin mode when no remote API is available.
+        setApiUnavailable(true);
         setAdminToken("local-admin-mode");
         sessionStorage.setItem(ADMIN_TOKEN_KEY, "local-admin-mode");
         setAdminPassword("");
@@ -307,7 +307,7 @@ export default function Admin() {
         setIsPublishing(false);
         return;
       }
-      console.warn("Saving locally; backend unavailable:", err);
+      console.warn("Saving locally; remote API unavailable:", err);
       savedPost = { ...payload, id: "post-" + Date.now() };
     } finally {
       setIsPublishing(false);
@@ -354,7 +354,7 @@ export default function Admin() {
           handleAdminLogout();
           return;
         }
-        console.warn("Could not delete post on backend:", err);
+        console.warn("Could not delete post on remote API:", err);
       }
     }
     const updated = posts.filter((p) => p.id !== id);
@@ -546,7 +546,7 @@ export default function Admin() {
             </div>
           ) : (
             <div>
-              {backendOffline && (
+              {apiUnavailable && (
                 <div
                   role="status"
                   style={{
@@ -559,7 +559,7 @@ export default function Admin() {
                     fontSize: "13.5px",
                   }}
                 >
-                  Backend API is currently offline — running in local browser mode (uploads are saved in this browser until the backend &amp; MongoDB Atlas server is running).
+                  Remote API is unavailable — running in local browser mode. Blog changes are saved in this browser; contact inquiries and newsletter subscriptions need an API.
                 </div>
               )}
               {/* Admin Section Tabs */}

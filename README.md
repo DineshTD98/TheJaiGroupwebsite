@@ -1,22 +1,21 @@
 # Thejai Group Website
 
-Full-stack web application with a React/Vite frontend and a Node.js/Express backend using MongoDB.
+React/Vite frontend for Thejai Group's website.
 
 ## Project Structure
 
 ```
 thejaigroupwebsite/
-├── frontend/     # React + Vite
-├── backend/      # Node.js + Express + MongoDB API
+├── frontend/     # React + Vite website
 └── package.json  # Root scripts
 ```
 
 ## Getting Started
 
-### Install all dependencies
+### Install dependencies
 
 ```bash
-npm run install:all
+npm run install:frontend
 ```
 
 ### Run development servers
@@ -26,26 +25,10 @@ npm run install:all
 npm run dev:frontend
 ```
 
-**Backend** (http://localhost:5000):
-```bash
-npm run dev:backend
-```
-
 ### Build for production
 
 ```bash
 npm run build:frontend
-npm run build:backend
 ```
 
-## Backend configuration
-
-```bash
-cp backend/.env.example backend/.env
-# Set MONGODB_URI in backend/.env, then start MongoDB
-npm run dev:backend
-```
-
-The database is not seeded. Contact inquiries and newsletter subscriptions are stored only after submitted through the website. See [backend/README.md](backend/README.md) for API details.
-
-For a separately hosted API, set `VITE_API_URL` in the frontend environment to the API origin and include the frontend origin in `FRONTEND_URL` in the backend environment.
+The website does not include an API server. Contact inquiries, newsletter subscriptions, and remote blog/admin features require a separately hosted API. Set `VITE_API_URL` in the frontend environment to that API's origin, or configure the hosting platform to route `/api` requests to it. Blog content saved in local browser mode is stored only in that browser.
