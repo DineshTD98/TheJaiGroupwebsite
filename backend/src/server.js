@@ -14,6 +14,12 @@ async function startServer() {
     serverSelectionTimeoutMS: 10000,
   });
 
+  console.log(
+
+  `MongoDB connected: ${mongoose.connection.host}/${mongoose.connection.name}`
+
+);
+
   const port = Number(process.env.PORT) || 5001;
   const server = createApp().listen(port, () => {
     console.log(`The Jai Group API listening on port ${port}`);
