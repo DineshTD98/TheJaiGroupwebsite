@@ -8,7 +8,7 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/TJG': {
+      '/tjg': {
         target: 'http://localhost:5001',
         changeOrigin: true,
       },

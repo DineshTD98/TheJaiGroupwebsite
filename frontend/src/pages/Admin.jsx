@@ -72,7 +72,7 @@ export default function Admin() {
     if (!adminToken || adminToken === "local-admin-mode") return;
     let cancelled = false;
     apiClient
-      .get("/TJG/blogs/admin-verify", {
+      .get("/tjg/blogs/admin-verify", {
         headers: { "x-admin-token": adminToken },
       })
       .catch((err) => {
@@ -89,9 +89,9 @@ export default function Admin() {
   const loadAdminData = async () => {
     try {
       const [blogsRes, contactRes, newsletterRes] = await Promise.allSettled([
-        apiClient.get("/TJG/blogs"),
-        apiClient.get("/TJG/contact"),
-        apiClient.get("/TJG/newsletter"),
+        apiClient.get("/tjg/blogs"),
+        apiClient.get("/tjg/contact"),
+        apiClient.get("/tjg/newsletter"),
       ]);
       if (blogsRes.status === "fulfilled" && Array.isArray(blogsRes.value.data)) {
         setPosts(blogsRes.value.data);
@@ -139,7 +139,7 @@ export default function Admin() {
     setAdminError("");
     const expectedLocal = import.meta.env.VITE_BLOG_ADMIN_PASSWORD;
     try {
-      const { data } = await apiClient.post("/TJG/blogs/admin-login", {
+      const { data } = await apiClient.post("/tjg/blogs/admin-login", {
         password: adminPassword,
       });
       if (data?.token) {
@@ -296,7 +296,7 @@ export default function Admin() {
     setIsPublishing(true);
     let savedPost = null;
     try {
-      const { data } = await apiClient.post("/TJG/blogs", payload, {
+      const { data } = await apiClient.post("/tjg/blogs", payload, {
         headers: { "x-admin-token": adminToken },
       });
       savedPost = data;
@@ -345,7 +345,7 @@ export default function Admin() {
     if (!window.confirm(t("blog", "confirmDelete", "Are you sure you want to delete this post?"))) return;
     if (/^[0-9a-fA-F]{24}$/.test(id)) {
       try {
-        await apiClient.delete(`/TJG/blogs/${id}`, {
+        await apiClient.delete(`/tjg/blogs/${id}`, {
           headers: { "x-admin-token": adminToken },
         });
       } catch (err) {

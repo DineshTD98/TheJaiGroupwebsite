@@ -19,7 +19,7 @@ export default function Newsletter() {
     setIsSubmitting(true);
     setError("");
     try {
-      await apiClient.post("/TJG/newsletter", { email });
+      await apiClient.post("/tjg/newsletter", { email });
       setSubmitted(true);
     } catch (error) {
       setError(getApiErrorMessage(error, "Unable to subscribe. Please try again."));

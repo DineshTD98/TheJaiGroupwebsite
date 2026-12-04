@@ -18,17 +18,17 @@ after(async () => {
   });
 });
 
-test("admin route uses the /TJG namespace", async () => {
-  const response = await fetch(`${origin}/TJG/blogs/admin-verify`);
+test("admin route uses the /tjg namespace", async () => {
+  const response = await fetch(`${origin}/tjg/blogs/admin-verify`);
   assert.equal(response.status, 401);
   assert.deepEqual(await response.json(), { message: "A valid admin token is required" });
 });
 
-test("admin login issues a token accepted by protected /TJG routes", async () => {
+test("admin login issues a token accepted by protected /tjg routes", async () => {
   const previousPassword = process.env.ADMIN_PASSWORD;
   process.env.ADMIN_PASSWORD = "test-admin-password";
   try {
-    const login = await fetch(`${origin}/TJG/blogs/admin-login`, {
+    const login = await fetch(`${origin}/tjg/blogs/admin-login`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ password: "test-admin-password" }),
@@ -37,7 +37,7 @@ test("admin login issues a token accepted by protected /TJG routes", async () =>
     const { token } = await login.json();
     assert.equal(typeof token, "string");
 
-    const verification = await fetch(`${origin}/TJG/blogs/admin-verify`, {
+    const verification = await fetch(`${origin}/tjg/blogs/admin-verify`, {
       headers: { "x-admin-token": token },
     });
     assert.equal(verification.status, 200);

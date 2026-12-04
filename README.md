@@ -40,4 +40,4 @@ npm run build:backend
 
 Run `cp backend/.env.example backend/.env`, then set `MONGODB_URI` and `ADMIN_PASSWORD` in `backend/.env`. Keep those values server-side; never put the MongoDB URI or admin password in frontend environment variables. Start both development servers with `npm run dev:frontend` and `npm run dev:backend`.
 
-The backend exposes its routes under `/TJG` (for example, `GET /TJG/blogs` and `POST /TJG/contact`). The Vite development server proxies `/TJG` to the backend. In production, set `VITE_API_URL` to the API origin or route `/TJG` requests to the backend through your hosting platform.
+The backend exposes its routes under `/tjg` (for example, `GET /tjg/blogs` and `POST /tjg/contact`). The Vite development server proxies `/tjg` to the backend. In production, set `VITE_API_URL` to the API origin or route `/tjg` requests to the backend through your hosting platform.

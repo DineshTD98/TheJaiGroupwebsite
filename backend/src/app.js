@@ -25,7 +25,7 @@ export function createApp() {
   );
   app.use(express.json({ limit: "16mb" }));
 
-  app.get("/TJG/health", (_req, res) => {
+  app.get("/tjg/health", (_req, res) => {
     const connected = mongoose.connection.readyState === 1;
     res.status(connected ? 200 : 503).json({
       status: connected ? "ok" : "unavailable",
@@ -33,9 +33,9 @@ export function createApp() {
     });
   });
 
-  app.use("/TJG/blogs", blogRoutes);
-  app.use("/TJG/contact", contactRoutes);
-  app.use("/TJG/newsletter", newsletterRoutes);
+  app.use("/tjg/blogs", blogRoutes);
+  app.use("/tjg/contact", contactRoutes);
+  app.use("/tjg/newsletter", newsletterRoutes);
 
   app.use((_req, res) => {
     res.status(404).json({ message: "Route not found" });
