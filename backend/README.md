@@ -9,7 +9,7 @@ The Express API stores blog posts, contact inquiries, and newsletter subscriptio
 3. Keep `.env` private; never put these values in frontend environment variables or commit them.
 4. From the repository root, run `npm run install:all`, then `npm run dev:backend`.
 
-The server listens on port `5001` by default. `FRONTEND_URL` is a comma-separated allowlist of browser origins and defaults to `http://localhost:5173`.
+The server listens on port `5001` by default. `FRONTEND_URL` is a comma-separated allowlist of browser origins and defaults to `http://localhost:5173` and `http://127.0.0.1:5173`.
 
 On first startup, the backend hashes `ADMIN_PASSWORD` with scrypt and stores the hash in MongoDB's `admincredentials` collection. After confirming admin login works, remove `ADMIN_PASSWORD` from `.env`; future startups use the stored hash. The plaintext password is never stored in MongoDB.
 

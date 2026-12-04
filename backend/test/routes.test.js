@@ -26,6 +26,18 @@ test("admin route uses the /tjg namespace", async () => {
   assert.deepEqual(await response.json(), { message: "A valid admin token is required" });
 });
 
+test("CORS allows the Vite loopback origin", async () => {
+  const response = await fetch(`${origin}/tjg/health`, {
+    method: "OPTIONS",
+    headers: {
+      origin: "http://127.0.0.1:5173",
+      "access-control-request-method": "POST",
+    },
+  });
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get("access-control-allow-origin"), "http://127.0.0.1:5173");
+});
+
 test("admin token authorizes protected /tjg routes", async () => {
   const token = createAdminToken();
   const response = await fetch(`${origin}/tjg/blogs/admin-verify`, {
