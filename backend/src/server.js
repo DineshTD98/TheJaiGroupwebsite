@@ -28,7 +28,7 @@ app.use(
 
 app.use(express.json({ limit: "20mb" }));
 
-app.get("/api/health", (_req, res) => {
+app.get("api/health", (_req, res) => {
   const dbReady = mongoose.connection.readyState === 1;
   res.status(dbReady ? 200 : 503).json({
     status: dbReady ? "ok" : "degraded",
@@ -36,9 +36,9 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-app.use("/api/contact", contactRoutes);
-app.use("/api/newsletter", newsletterRoutes);
-app.use("/api/blogs", blogRoutes);
+app.use("api/contact", contactRoutes);
+app.use("api/newsletter", newsletterRoutes);
+app.use("api/blogs", blogRoutes);
 
 connectDB()
   .then(() => {
