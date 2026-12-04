@@ -8,6 +8,14 @@ import newsletterRoutes from "./routes/newsletterRoutes.js";
 import blogRoutes from "./routes/blogRoutes.js";
 
 const app = express();
+
+app.use((req, res, next) => {
+
+  console.log("REQUEST RECEIVED:", req.method, req.url);
+
+  next();
+
+});
 const PORT = process.env.PORT || 3000;
 
 const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
