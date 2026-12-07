@@ -88,10 +88,11 @@ export default function Admin() {
 
   const loadAdminData = async () => {
     try {
+      const authHeaders = adminToken ? { headers: { "x-admin-token": adminToken } } : {};
       const [blogsRes, contactRes, newsletterRes] = await Promise.allSettled([
         apiClient.get("/tjg/blogs"),
-        apiClient.get("/tjg/contact"),
-        apiClient.get("/tjg/newsletter"),
+        apiClient.get("/tjg/contact", authHeaders),
+        apiClient.get("/tjg/newsletter", authHeaders),
       ]);
       if (blogsRes.status === "fulfilled" && Array.isArray(blogsRes.value.data)) {
         setPosts(blogsRes.value.data);
