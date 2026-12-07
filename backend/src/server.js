@@ -39,7 +39,7 @@ async function startServer() {
   }
   delete process.env.ADMIN_PASSWORD;
 
-  const port = Number(process.env.PORT) || 5001;
+  const port = Number(process.env.PORT) ||3000 ;
   const server = createApp().listen(port, "0.0.0.0", () => {
     console.log(`The Jai Group API listening on port ${port}`);
   });
