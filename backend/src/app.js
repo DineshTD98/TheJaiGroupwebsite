@@ -41,7 +41,7 @@ export function createApp() {
   });
 });
 
-  app.get("/tjg/health", (_req, res) => {
+  app.get("/health", (_req, res) => {
     const connected = mongoose.connection.readyState === 1;
     res.status(connected ? 200 : 503).json({
       status: connected ? "ok" : "unavailable",
@@ -49,9 +49,9 @@ export function createApp() {
     });
   });
 
-  app.use("/tjg/blogs", blogRoutes);
-  app.use("/tjg/contact", contactRoutes);
-  app.use("/tjg/newsletter", newsletterRoutes);
+  app.use("/blogs", blogRoutes);
+  app.use("/contact", contactRoutes);
+  app.use("/newsletter", newsletterRoutes);
 
   app.use((_req, res) => {
     res.status(404).json({ message: "Route not found" });
