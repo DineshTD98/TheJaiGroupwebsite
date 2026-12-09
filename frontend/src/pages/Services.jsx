@@ -731,54 +731,6 @@ export default function Services() {
             </div>
 
             <div className="services-stages-grid">
-              {/* Capability 01 */}
-              <Link to="/services/emerging-markets" className="stage-card">
-                <div className="stage-card-top">
-                  <span className="service-badge">Market Intelligence</span>
-                  <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">
-                    <circle cx="27" cy="27" r="17" />
-                    <path d="M10,27 H44 M27,10 C19,18 19,36 27,44 M27,10 C35,18 35,36 27,44" />
-                    <path d="M40,40 L55,55" />
-                  </svg>
-                </div>
-                <h3>Workshops</h3>
-                <p>In-person, interactive market-intelligence workshops for companies exploring a new market.</p>
-                <div className="tags">
-                  <span>Market intelligence</span>
-                  <span>Interactive</span>
-                </div>
-                <div className="stage-card-link-action">
-                  <span>Explore Details</span>
-                  <span aria-hidden="true">→</span>
-                </div>
-              </Link>
-
-              {/* Capability 02 */}
-              <Link to="/services/strategy-consulting" className="stage-card">
-                <div className="stage-card-top">
-                  <span className="service-badge">Strategy &amp; Advisory</span>
-                  <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">
-                    <circle cx="28" cy="36" r="20" />
-                    <circle cx="28" cy="36" r="12" />
-                    <circle cx="28" cy="36" r="4" />
-                    <path d="M28,36 L54,10 M46,10 H54 V18" />
-                  </svg>
-                </div>
-                <h3>Guided Visits</h3>
-                <p>
-                  Accompanied visits to specific countries (for example, Mexico or Brazil) for top management weighing
-                  an investment, with meetings arranged for a first-hand view of the market.
-                </p>
-                <div className="tags">
-                  <span>Senior management</span>
-                  <span>Meetings arranged</span>
-                </div>
-                <div className="stage-card-link-action">
-                  <span>Explore Details</span>
-                  <span aria-hidden="true">→</span>
-                </div>
-              </Link>
-
               {/* Capability 03 */}
               <Link to="/services/market-entry" className="stage-card">
                 <div className="stage-card-top">
@@ -931,6 +883,54 @@ export default function Services() {
                 <div className="tags">
                   <span>Secondary service</span>
                   <span>On request</span>
+                </div>
+                <div className="stage-card-link-action">
+                  <span>Explore Details</span>
+                  <span aria-hidden="true">→</span>
+                </div>
+              </Link>
+
+              {/* Workshops */}
+              <Link to="/services/emerging-markets" className="stage-card">
+                <div className="stage-card-top">
+                  <span className="service-badge">Market Intelligence</span>
+                  <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="27" cy="27" r="17" />
+                    <path d="M10,27 H44 M27,10 C19,18 19,36 27,44 M27,10 C35,18 35,36 27,44" />
+                    <path d="M40,40 L55,55" />
+                  </svg>
+                </div>
+                <h3>Workshops</h3>
+                <p>In-person, interactive market-intelligence workshops for companies exploring a new market.</p>
+                <div className="tags">
+                  <span>Market intelligence</span>
+                  <span>Interactive</span>
+                </div>
+                <div className="stage-card-link-action">
+                  <span>Explore Details</span>
+                  <span aria-hidden="true">→</span>
+                </div>
+              </Link>
+
+              {/* Guided Visits */}
+              <Link to="/services/strategy-consulting" className="stage-card">
+                <div className="stage-card-top">
+                  <span className="service-badge">Guided Visits</span>
+                  <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="28" cy="36" r="20" />
+                    <circle cx="28" cy="36" r="12" />
+                    <circle cx="28" cy="36" r="4" />
+                    <path d="M28,36 L54,10 M46,10 H54 V18" />
+                  </svg>
+                </div>
+                <h3>Guided Visits</h3>
+                <p>
+                  Accompanied visits to specific countries (for example, Mexico or Brazil) for top management weighing
+                  an investment, with meetings arranged for a first-hand view of the market.
+                </p>
+                <div className="tags">
+                  <span>Senior management</span>
+                  <span>Meetings arranged</span>
                 </div>
                 <div className="stage-card-link-action">
                   <span>Explore Details</span>
