@@ -23,13 +23,11 @@ export const homeExtraCopy = {
     nodeTechnology: "Technology",
     nodeCapital: "Capital",
     partnerNetworkDesc:
-      "Beyond our permanent offices, our connections, partners and market presence reach across Latin America, Central America and the Caribbean, with partners in Turkey and South Africa.",
+      "Beyond our permanent offices, our connections, partners and market presence reach across Latin America, Central America and the Caribbean.",
     networkRegions: [
       { key: "sa", name: "South America", sub: "Argentina to Venezuela" },
       { key: "ca", name: "Central America", sub: "Guatemala to Panama" },
       { key: "car", name: "Caribbean", sub: "Cuba to Trinidad and Tobago" },
-      { key: "tr", name: "Turkey", sub: "Europe and the Middle East" },
-      { key: "za", name: "South Africa", sub: "Africa" },
     ],
     exploreHubsBtn: "Explore Detailed Regional Hubs & Global Footprint →",
     ctaKicker: "Contact Us",
@@ -60,13 +58,11 @@ export const homeExtraCopy = {
     nodeTechnology: "Tecnologia",
     nodeCapital: "Capital",
     partnerNetworkDesc:
-      "Além de nossos escritórios permanentes, nossas conexões, parceiros e presença de mercado abrangem toda a América Latina, América Central e Caribe, com parceiros na Turquia e África do Sul.",
+      "Além de nossos escritórios permanentes, nossas conexões, parceiros e presença de mercado abrangem toda a América Latina, América Central e Caribe.",
     networkRegions: [
       { key: "sa", name: "América do Sul", sub: "Da Argentina à Venezuela" },
       { key: "ca", name: "América Central", sub: "Da Guatemala ao Panamá" },
       { key: "car", name: "Caribe", sub: "De Cuba a Trinidad e Tobago" },
-      { key: "tr", name: "Turquia", sub: "Europa e Oriente Médio" },
-      { key: "za", name: "África do Sul", sub: "África" },
     ],
     exploreHubsBtn: "Explorar Polos Regionais e Presença Global →",
     ctaKicker: "Fale Conosco",
@@ -97,13 +93,11 @@ export const homeExtraCopy = {
     nodeTechnology: "Tecnología",
     nodeCapital: "Capital",
     partnerNetworkDesc:
-      "Más allá de nuestras oficinas permanentes, nuestras conexiones, socios y presencia se extienden por toda América Latina, Centroamérica y el Caribe, con aliados en Turquía y Sudáfrica.",
+      "Más allá de nuestras oficinas permanentes, nuestras conexiones, socios y presencia se extienden por toda América Latina, Centroamérica y el Caribe.",
     networkRegions: [
       { key: "sa", name: "América del Sur", sub: "De Argentina a Venezuela" },
       { key: "ca", name: "América Central", sub: "De Guatemala a Panamá" },
       { key: "car", name: "Caribe", sub: "De Cuba a Trinidad y Tobago" },
-      { key: "tr", name: "Turquía", sub: "Europa y Medio Oriente" },
-      { key: "za", name: "Sudáfrica", sub: "África" },
     ],
     exploreHubsBtn: "Explorar Polos Regionales y Huella Global →",
     ctaKicker: "Contáctenos",

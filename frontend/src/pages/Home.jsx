@@ -518,8 +518,6 @@ export default function Home() {
     const NETPOINTS = {
       co: { lat: 4.3, lng: -73.5 },
       gt: { lat: 15.6, lng: -90.3 },
-      tr: { lat: 39.0, lng: 35.2 },
-      za: { lat: -29.5, lng: 24.5 },
     };
     const ARCS = [
       ["in", "br"],
@@ -530,8 +528,6 @@ export default function Home() {
       ["us", "br"],
       ["us", "in"],
       ["mx", "br"],
-      ["tr", "in"],
-      ["za", "in"],
     ];
     const CORRIDOR = new Set(["in-br", "in-mx", "in-co", "in-gt"]);
     const byKey = Object.fromEntries(PLACES.map((p) => [p.key, p]));
@@ -563,8 +559,6 @@ export default function Home() {
           "531", "136", "796", "092", "850", "535", "534", "660", "500", "652", "663",
         ],
       },
-      tr: { name: "Turkey", lat: 39, lng: 35.2, alt: 1.7, ids: ["792"] },
-      za: { name: "South Africa", lat: -29.5, lng: 24.5, alt: 1.7, ids: ["710"] },
     };
 
     const ISLANDS = [
@@ -1613,8 +1607,6 @@ export default function Home() {
                 <li>South America</li>
                 <li>Central America</li>
                 <li>Caribbean</li>
-                <li>Turkey</li>
-                <li>South Africa</li>
               </ul>
             </div>
           </div>

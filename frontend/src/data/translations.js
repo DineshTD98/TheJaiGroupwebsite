@@ -87,7 +87,7 @@ export const homeCopy = {
     stats: [
       { num: "~20", label: "years in market entry, deal-making and international operations" },
       { num: "5", label: "Permanent Offices: Trichy, São Paulo, Mérida, Querétaro, Silicon Valley" },
-      { num: "5", label: "Partner Network regions: South America, Central America, Caribbean, Turkey, South Africa" },
+      { num: "3", label: "Partner Network regions: South America, Central America, Caribbean" },
       { num: "3", label: "Latin American, US and Indian client bases" },
     ],
     mission: "Our mission is to help clients grow by leveraging globalization, independent of their starting point.",
@@ -241,7 +241,7 @@ export const homeCopy = {
     stats: [
       { num: "~20", label: "anos em entrada no mercado, negociações e operações internacionais" },
       { num: "5", label: "Escritórios Permanentes: Trichy, São Paulo, Mérida, Querétaro, Vale do Silício" },
-      { num: "5", label: "Regiões da Rede: América do Sul, América Central, Caribe, Turquia, África do Sul" },
+      { num: "3", label: "Regiões da Rede: América do Sul, América Central, Caribe" },
       { num: "3", label: "Bases de clientes na América Latina, EUA e Índia" },
     ],
     mission: "Nossa missão é ajudar os clientes a crescer aproveitando a globalização, independentemente do ponto de partida.",
@@ -374,7 +374,7 @@ export const homeCopy = {
     stats: [
       { num: "~20", label: "años en ingreso a mercados, acuerdos y operaciones internacionales" },
       { num: "5", label: "Oficinas Permanentes: Trichy, São Paulo, Mérida, Querétaro, Silicon Valley" },
-      { num: "5", label: "Regiones de Red de Socios: América del Sur, América Central, Caribe, Turquía, Sudáfrica" },
+      { num: "3", label: "Regiones de Red de Socios: América del Sur, América Central, Caribe" },
       { num: "3", label: "Bases de clientes en América Latina, EE. UU. e India" },
     ],
     mission: "Nuestra misión es ayudar a los clientes a crecer aprovechando la globalización, sin importar su punto de partida.",
