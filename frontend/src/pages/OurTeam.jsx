@@ -21,7 +21,7 @@ const TEAM = [
     initials: "RV",
     academic: [
       "Graduated from prestigious IIM (Indian Institute of Management) and MBA at Wharton.",
-      "Electrical Engineer from the College of Engineering, Guindy (Chennai).",
+      "Electrical Engineer from the College of Engineering, Guindy (Trichy).",
       "Specialization in International Affairs focused on Latin America from the University of Pennsylvania.",
     ],
     experience: [

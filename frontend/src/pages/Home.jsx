@@ -514,7 +514,6 @@ export default function Home() {
       { key: "mx", name: "Mexico", id: "484", type: "office", lat: 23.6, lng: -102.5 },
       { key: "br", name: "Brazil", id: "076", type: "office", lat: -12.5, lng: -50.5 },
       { key: "in", name: "India", id: "356", type: "office", lat: 21.5, lng: 79.0 },
-      { key: "es", name: "Spain", id: "724", type: "office", lat: 40.4, lng: -3.7 },
     ];
     const NETPOINTS = {
       co: { lat: 4.3, lng: -73.5 },
@@ -811,16 +810,12 @@ export default function Home() {
             focusPlace(p.key);
             if (p.key === "br") {
               window.__thejaigroup_setLocale?.("pt");
-            } else if (p.key === "es") {
-              window.__thejaigroup_setLocale?.("es");
             }
           } else if (r) {
             focusPlace(r);
           }
           if (d.id === "076" || d.properties?.name === "Brazil") {
             window.__thejaigroup_setLocale?.("pt");
-          } else if (d.id === "724" || d.properties?.name === "Spain") {
-            window.__thejaigroup_setLocale?.("es");
           }
         })
         .pointsData(ISLANDS)
@@ -1164,7 +1159,7 @@ export default function Home() {
         </section>
 
         {/* JOURNEY: India → Latin America */}
-        <section className="journey" id="journey" aria-label="Our main corridor: from India to Latin America">
+        <section className="journey" id="journey" aria-label="Our main corridors: India to Latin America and the United States">
           <div className="journey-sticky">
             <div className="journey-copy">
               <p className="kicker">{extra.journeyKicker}</p>
@@ -1459,11 +1454,11 @@ export default function Home() {
                 />
               </svg>
               <span className="bridge-label" aria-hidden="true">
-                India ⇄ Latin America
+                India–Latin America · India → United States
               </span>
               <article className="panel india">
                 <h3>{copy.indiaHeading}</h3>
-                <p className="place">Chennai</p>
+                <p className="place">Trichy, India</p>
                 <p>{copy.indiaDesc}</p>
                 <div className="sub-office">
                   <h4>{copy.indiaSubHeading}</h4>
@@ -1491,7 +1486,7 @@ export default function Home() {
             </div>
             <ul className="offices-row">
               <li>
-                <strong>Chennai</strong>
+                <strong>Trichy</strong>
                 <span>India</span>
               </li>
               <li>
@@ -1499,7 +1494,11 @@ export default function Home() {
                 <span>Brazil</span>
               </li>
               <li>
-                <strong>Mexico City</strong>
+                <strong>Mérida</strong>
+                <span>Mexico</span>
+              </li>
+              <li>
+                <strong>Querétaro</strong>
                 <span>Mexico</span>
               </li>
               <li>
@@ -1550,9 +1549,10 @@ export default function Home() {
               </a>
             </div>
             <ul className="contact-offices">
-              <li>Chennai, India</li>
+              <li>Trichy, India</li>
               <li>São Paulo, Brazil</li>
-              <li>Mexico City, Mexico</li>
+              <li>Mérida, Mexico</li>
+              <li>Querétaro, Mexico</li>
               <li>Silicon Valley, USA</li>
             </ul>
           </div>
@@ -1600,9 +1600,10 @@ export default function Home() {
             <div>
               <h4>{copy.permOffices}</h4>
               <ul>
-                <li>Chennai, India</li>
+                <li>Trichy, India</li>
                 <li>São Paulo, Brazil</li>
-                <li>Mexico City, Mexico</li>
+                <li>Mérida, Mexico</li>
+                <li>Querétaro, Mexico</li>
                 <li>Silicon Valley, USA</li>
               </ul>
             </div>

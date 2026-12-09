@@ -103,7 +103,7 @@ export default function ContractManagementDetail() {
           </div>
           <div className="meta-item">
             <h4>On-The-Ground Base</h4>
-            <p>São Paulo, Mexico City, Chennai</p>
+            <p>São Paulo, Mérida, Querétaro, Trichy</p>
           </div>
           <div className="meta-item">
             <h4>Client Value</h4>

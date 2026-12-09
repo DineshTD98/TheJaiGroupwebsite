@@ -1,6 +1,6 @@
 export const homeExtraCopy = {
   en: {
-    journeyKicker: "From India to Latin America",
+    journeyKicker: "From India to Latin America and the United States",
     journeyIntro: "We have helped several Latin American, US, and Indian companies to",
     journeyPhases: [
       "explore new regions",
@@ -12,7 +12,7 @@ export const homeExtraCopy = {
     journeyHint: "Scroll to travel",
     missionKicker: "Our mission",
     missionSub:
-      "The Jai Group is a boutique international growth advisory firm based in the Americas and India with the mission to help companies of all sizes build and sustain businesses using access to international markets, resources, and technologies.",
+      "The Jai Group is a professional services firm providing consulting, contract management and M&A advisory, with a mission to help companies build and sustain businesses through international markets, resources and technologies.",
     howKicker: "How we work",
     howTitle: "Consultants, managers and deal makers.",
     howP1:
@@ -49,7 +49,7 @@ export const homeExtraCopy = {
     journeyHint: "Role para viajar",
     missionKicker: "Nossa missão",
     missionSub:
-      "O Jai Group é uma consultoria boutique de crescimento internacional com sede nas Américas e na Índia, com a missão de ajudar empresas de todos os portes a construir e sustentar negócios usando acesso a mercados internacionais, recursos e tecnologias.",
+      "O Jai Group é uma empresa de serviços profissionais que oferece consultoria, gestão de contratos e assessoria em fusões e aquisições, ajudando empresas de todos os portes a construir negócios por meio de mercados internacionais, recursos e tecnologias.",
     howKicker: "Como trabalhamos",
     howTitle: "Consultores, gestores e negociadores.",
     howP1:
@@ -86,7 +86,7 @@ export const homeExtraCopy = {
     journeyHint: "Desplácese para viajar",
     missionKicker: "Nuestra misión",
     missionSub:
-      "The Jai Group es una firma boutique de asesoría en crecimiento internacional con sede en las Américas e India, cuya misión es ayudar a empresas de todos los tamaños a construir y sostener negocios mediante el acceso a mercados, recursos y tecnologías internacionales.",
+      "The Jai Group es una empresa de servicios profesionales que ofrece consultoría, gestión de contratos y asesoría en fusiones y adquisiciones para ayudar a empresas de todos los tamaños a construir negocios mediante mercados internacionales, recursos y tecnologías.",
     howKicker: "Cómo trabajamos",
     howTitle: "Consultores, gestores y negociadores.",
     howP1:
@@ -114,12 +114,12 @@ export const homeExtraCopy = {
 
 export const aboutExtraCopy = {
   en: {
-    heroLine1: "A boutique international",
-    heroLine2: "growth advisory firm.",
+    heroLine1: "A professional services",
+    heroLine2: "firm for international growth.",
     heroLede:
       "We are a business services firm that focuses on serving emerging market multinationals. To enhance the competitive advantage of our clients, we offer a wide range of business services all connected with one theme: globalization.",
     blendKicker: "Built for emerging markets",
-    blendTitle: "The rigor of a large consultancy, the practicality of a boutique.",
+    blendTitle: "Professional rigor, practical execution.",
     blendIntro:
       "With a presence in Brazil, Mexico and India, The Jai Group combines the rigor and professionalism of its larger competitors with the practicality and value approach its core clients demand.",
     rigorTag: "Rigor",
@@ -127,17 +127,17 @@ export const aboutExtraCopy = {
     rigorDesc:
       "Our principals and senior managers had successful careers in world-renowned management consultancies, where they learnt the consulting skills they use today to serve emerging market multinationals.",
     pracTag: "Practicality",
-    pracTitle: "Boutique freedom",
+    pracTitle: "Entrepreneurial flexibility",
     pracDesc:
-      "They chose to serve those clients from within a more flexible, entrepreneurial and emerging-markets-friendly environment, combining professional rigor with the practicality and value approach our core clients demand.",
+      "They chose to serve those clients from within a flexible, entrepreneurial and emerging-markets-friendly environment, combining professional rigor with practical, value-driven execution.",
   },
   pt: {
-    heroLine1: "Uma consultoria boutique",
-    heroLine2: "de crescimento internacional.",
+    heroLine1: "Uma empresa de serviços",
+    heroLine2: "para o crescimento internacional.",
     heroLede:
       "Somos uma empresa de serviços corporativos focada em atender multinacionais de mercados emergentes. Para ampliar a vantagem competitiva de nossos clientes, oferecemos soluções conectadas por um tema central: a globalização.",
     blendKicker: "Feito para mercados emergentes",
-    blendTitle: "O rigor de uma grande consultoria, a praticidade de uma boutique.",
+    blendTitle: "Rigor profissional, execução prática.",
     blendIntro:
       "Com presença no Brasil, México e Índia, o Jai Group combina o rigor e o profissionalismo das grandes firmas com a praticidade e o foco em valor que nossos clientes exigem.",
     rigorTag: "Rigor",
@@ -145,17 +145,17 @@ export const aboutExtraCopy = {
     rigorDesc:
       "Nossos sócios e diretores construíram carreiras sólidas em consultorias globais de primeira linha, aplicando essas metodologias para apoiar empresas em mercados emergentes.",
     pracTag: "Praticidade",
-    pracTitle: "Agilidade boutique",
+    pracTitle: "Flexibilidade empreendedora",
     pracDesc:
       "Escolhemos atender nossos clientes em um ambiente mais ágil, empreendedor e próximo da realidade dos mercados emergentes, unindo rigor técnico à entrega prática de resultados.",
   },
   es: {
-    heroLine1: "Una firma boutique",
-    heroLine2: "de crecimiento internacional.",
+    heroLine1: "Una empresa de servicios",
+    heroLine2: "para el crecimiento internacional.",
     heroLede:
       "Somos una firma de servicios empresariales enfocada en multinacionales de mercados emergentes. Para potenciar la ventaja competitiva de nuestros clientes, ofrecemos soluciones conectadas por un eje central: la globalización.",
     blendKicker: "Diseñado para mercados emergentes",
-    blendTitle: "El rigor de una gran consultora, la practicidad de una boutique.",
+    blendTitle: "Rigor profesional y ejecución práctica.",
     blendIntro:
       "Con presencia en Brasil, México e India, The Jai Group combina el rigor y profesionalismo de las grandes firmas con el enfoque práctico y de alto valor que demandan nuestros clientes.",
     rigorTag: "Rigor",
@@ -163,7 +163,7 @@ export const aboutExtraCopy = {
     rigorDesc:
       "Nuestros socios y directores desarrollaron carreras exitosas en consultoras de gestión de renombre mundial, aplicando esa disciplina para servir a empresas en mercados emergentes.",
     pracTag: "Practicidad",
-    pracTitle: "Agilidad boutique",
+    pracTitle: "Flexibilidad emprendedora",
     pracDesc:
       "Elegimos atender a nuestros clientes desde una estructura más flexible y emprendedora, adaptada a los mercados emergentes, combinando rigor analítico con ejecución real.",
   },

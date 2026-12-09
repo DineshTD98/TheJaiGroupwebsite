@@ -134,10 +134,10 @@ export default function OurPresence() {
                 <span className="country-flag-label">{off.country}</span>
                 <h3>
                   {off.country === "India"
-                    ? "Delhi & Chennai"
+                    ? "Trichy, India"
                     : off.country === "Brazil"
                     ? "São Paulo"
-                    : "Mexico City"}
+                    : "Mérida & Querétaro"}
                 </h3>
                 <div className="address-lines">
                   {off.lines.map((l, lIdx) => (

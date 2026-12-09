@@ -232,8 +232,8 @@ export default function EmergingMarketsDetail() {
         <div className="wrap cta-box">
           <h2>Ready to Evaluate Your Emerging Market Opportunities?</h2>
           <p>
-            Schedule a confidential discovery session with our cross-border advisory partners in Chennai, São Paulo,
-            Mexico City, or Silicon Valley.
+            Schedule a confidential discovery session with our cross-border advisory partners in Trichy, São Paulo,
+            Mérida, Querétaro, or Silicon Valley.
           </p>
           <a href="mailto:info@thejaigroup.com" className="btn btn-primary">
             Initiate an Opportunity Scan

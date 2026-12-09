@@ -91,7 +91,7 @@ export default function ServiceLayout({ children, currentService = "" }) {
           {menuOpen ? t("nav", "close", "Close") : t("nav", "menu", "Menu")}
         </button>
 
-        {/* Dynamic Language Selector: Brazil -> Portuguese, Spain -> Spanish, Global -> English */}
+        {/* Dynamic language selector */}
         <LanguageSelector />
       </header>
 
@@ -132,9 +132,10 @@ export default function ServiceLayout({ children, currentService = "" }) {
             <div>
               <h4>{t("home", "permOffices", "Permanent Offices")}</h4>
               <ul>
-                <li>Chennai, India</li>
+                <li>Trichy, India</li>
                 <li>São Paulo, Brazil</li>
-                <li>Mexico City, Mexico</li>
+                <li>Mérida, Mexico</li>
+                <li>Querétaro, Mexico</li>
                 <li>Silicon Valley, USA</li>
               </ul>
             </div>

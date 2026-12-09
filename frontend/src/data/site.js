@@ -1,7 +1,7 @@
-import englandFlag from "../assets/britain.webp";
 import brazilFlag from "../assets/brazil.webp";
 import spainFlag from "../assets/spainflag.svg";
 import logoUrl from "../assets/jaigrouplogonavbar.png";
+const usFlag = "/us.svg";
 export const LOGO_URL = logoUrl;
 export const NAV_LINKS = [
     { label: "Home", path: "/" },
@@ -17,7 +17,7 @@ export const LANGUAGES_HOME = [
     {
         label: "English",
         path: "/",
-        flag: englandFlag,
+        flag: usFlag,
     },
     {
         label: "Portuguese (Brazil)",
@@ -34,7 +34,7 @@ export const LANGUAGES_ABOUT = [
     {
         label: "English",
         path: "/about-us",
-        flag: englandFlag,
+        flag: usFlag,
     },
     {
         label: "Portuguese (Brazil)",
@@ -62,7 +62,7 @@ export const OFFICES = [
     },
     {
         country: "Mexico",
-        lines: ["Mexico City", "Calz Acoxpa, 524, Nº 202", "Col. Prado Coapa II – CDMX, 14357"],
+        lines: ["Mérida", "Yucatán, Mexico", "Querétaro, Mexico"],
         phone: "+52 55 56782127",
         telHref: "tel:+525556782127",
     },

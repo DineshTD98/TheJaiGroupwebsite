@@ -223,7 +223,7 @@ export default function StrategicAlliancesDetail() {
         <div className="wrap cta-box">
           <h2>Looking for Acquisition Targets or Strategic Partners?</h2>
           <p>
-            Connect with our M&amp;A team in São Paulo, Chennai, Mexico City, or Silicon Valley for a confidential
+            Connect with our M&amp;A team in São Paulo, Trichy, Mérida, Querétaro, or Silicon Valley for a confidential
             briefing on target availability and corridor dynamics.
           </p>
           <a href="mailto:info@thejaigroup.com" className="btn btn-primary">

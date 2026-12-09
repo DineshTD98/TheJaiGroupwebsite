@@ -582,9 +582,10 @@ export default function About() {
               </a>
             </div>
             <ul className="contact-offices">
-              <li>Chennai, India</li>
+              <li>Trichy, India</li>
               <li>São Paulo, Brazil</li>
-              <li>Mexico City, Mexico</li>
+              <li>Mérida, Mexico</li>
+              <li>Querétaro, Mexico</li>
               <li>Silicon Valley, USA</li>
             </ul>
           </div>
@@ -632,9 +633,10 @@ export default function About() {
             <div>
               <h4>{home.permOffices}</h4>
               <ul>
-                <li>Chennai, India</li>
+                <li>Trichy, India</li>
                 <li>São Paulo, Brazil</li>
-                <li>Mexico City, Mexico</li>
+                <li>Mérida, Mexico</li>
+                <li>Querétaro, Mexico</li>
                 <li>Silicon Valley, USA</li>
               </ul>
             </div>

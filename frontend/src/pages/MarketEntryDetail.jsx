@@ -46,7 +46,7 @@ const CLIENT_CASES = [
   {
     img: client1,
     title: "Indian Pharma in Mexico",
-    desc: "Market entry strategy, COFEPRIS regulatory advisory, and distribution establishment in Mexico City.",
+    desc: "Market entry strategy, COFEPRIS regulatory advisory, and distribution establishment in Mérida and Querétaro.",
   },
   {
     img: client2,

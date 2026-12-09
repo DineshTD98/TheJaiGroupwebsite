@@ -38,28 +38,28 @@ const PRESENCE_TABS = [
   {
     key: "india",
     label: "India",
-    city: "Delhi & Chennai",
+    city: "Trichy, India",
     lines: [
       "190B, Ground Floor, Pocket-IV, Garud Apartments, Mayur Vihar-I, Delhi-110091.",
-      "Operations Hub: Velachery, Chennai, Tamil Nadu 600042, India",
+      "Operations Hub: Trichy, Tamil Nadu, India",
     ],
     phone: "+91 97 90975245",
     email: "info@thejaigroup.com",
     mapSrc:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1944.0082954985642!2d80.21597902782317!3d12.970790076157774!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d96be710669%3A0x421d72e62d00281f!2sNo.7%2C+Plot%2C+21%2C+7th+Main+Rd%2C+Srinivasa+Nagar%2C+Ram+Nagar%2C+Velachery%2C+Chennai%2C+Tamil+Nadu+600042%2C+%C3%8Dndia!5e0!3m2!1spt-BR!2sbr!4v1536850900525",
+      "https://www.google.com/maps?q=Trichy%2C+Tamil+Nadu%2C+India&output=embed",
   },
   {
     key: "mexico",
     label: "Mexico",
-    city: "Mexico City",
+    city: "Mérida & Querétaro",
     lines: [
-      "Calz Acoxpa, 524, Nº 202 – Col. Prado Coapa II,",
-      "Mexico City – CDMX, 14327, Mexico",
+      "Mérida, Yucatán, Mexico",
+      "Querétaro, Mexico",
     ],
     phone: "+52 55 56782127",
     email: "info@thejaigroup.com",
     mapSrc:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3765.6869351660443!2d-99.13472488544454!3d19.295975886962076!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ce01a644c5214f%3A0x5b45cad98b18c06f!2sOf+202%2C+Calz+Acoxpa+524%2C+Prados+Coapa+2da+Secc%2C+14357+Ciudad+de+M%C3%A9xico%2C+CDMX%2C+M%C3%A9xico!5e0!3m2!1spt-BR!2sbr!4v1537385461282",
+      "https://www.google.com/maps?q=Mérida%2C+Yucatán+and+Querétaro%2C+Mexico&output=embed",
   },
 ];
 
@@ -177,13 +177,13 @@ export default function ContactUs() {
                   </div>
 
                   <div className="office-mini-item">
-                    <strong>Delhi &amp; Chennai, India</strong>
+                    <strong>Trichy, India</strong>
                     <span>India &amp; Corridors</span>
                     <a href="tel:+919790975245">+91 97 90975245</a>
                   </div>
 
                   <div className="office-mini-item">
-                    <strong>Mexico City, Mexico</strong>
+                    <strong>Mérida &amp; Querétaro, Mexico</strong>
                     <span>North &amp; Central Latin America</span>
                     <a href="tel:+525556782127">+52 55 56782127</a>
                   </div>

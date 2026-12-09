@@ -10,7 +10,7 @@ const SECTORS = [
   {
     name: "Automotive & Manufacturing",
     icon: '<path d="M6,42 L13,28 Q15,24 20,24 H40 Q44,24 47,28 L54,36 H58 V44 H6 Z"/><circle cx="18" cy="45" r="6"/><circle cx="46" cy="45" r="6"/><path d="M16,32 H48"/>',
-    lead: "From our Chennai base, a hub for automotive and manufacturing, and through projects in Mexico’s automotive sector, we help manufacturers find partners, suppliers and customers on both sides of the corridor.",
+    lead: "From our Trichy base, a hub for automotive and manufacturing, and through projects in Mexico’s automotive sector, we help manufacturers find partners, suppliers and customers across the corridor.",
     tags: ["Market entry", "Supplier and partner search", "Distributor set-up", "Local operations"],
     corridors: ["India ⇄ Mexico", "India ⇄ Brazil"],
   },
@@ -741,16 +741,11 @@ export default function Services() {
                     <path d="M40,40 L55,55" />
                   </svg>
                 </div>
-                <h3>Emerging Markets Opportunity Scan</h3>
-                <p>
-                  A structured scan of emerging markets to find where your products, services or capital have the
-                  strongest opportunity, before you commit to a market.
-                </p>
+                <h3>Workshops</h3>
+                <p>In-person, interactive market-intelligence workshops for companies exploring a new market.</p>
                 <div className="tags">
-                  <span>India</span>
-                  <span>Brazil</span>
-                  <span>Mexico</span>
-                  <span>Latin America</span>
+                  <span>Market intelligence</span>
+                  <span>Interactive</span>
                 </div>
                 <div className="stage-card-link-action">
                   <span>Explore Details</span>
@@ -769,15 +764,14 @@ export default function Services() {
                     <path d="M28,36 L54,10 M46,10 H54 V18" />
                   </svg>
                 </div>
-                <h3>Strategy Consulting</h3>
+                <h3>Guided Visits</h3>
                 <p>
-                  We help your company maximize returns while minimizing risks, design innovative go-to-market
-                  approaches, and create the vision that will drive the internationalization effort.
+                  Accompanied visits to specific countries (for example, Mexico or Brazil) for top management weighing
+                  an investment, with meetings arranged for a first-hand view of the market.
                 </p>
                 <div className="tags">
-                  <span>Go-to-market</span>
-                  <span>Internationalization vision</span>
-                  <span>Risk and returns</span>
+                  <span>Senior management</span>
+                  <span>Meetings arranged</span>
                 </div>
                 <div className="stage-card-link-action">
                   <span>Explore Details</span>
@@ -795,16 +789,11 @@ export default function Services() {
                     <circle cx="47" cy="33" r="2" />
                   </svg>
                 </div>
-                <h3>Market Entry &amp; Setup</h3>
-                <p>
-                  We analyse and prioritise new market opportunities, guide immersive visits, synthesise the findings
-                  and run deep-dive studies, so you can choose the right market and enter it well.
-                </p>
+                <h3>Contract Management</h3>
+                <p>Managing commercial contracts and partner relationships in the target market.</p>
                 <div className="tags">
-                  <span>Market prioritisation</span>
-                  <span>Immersive visits</span>
-                  <span>Deep-dive studies</span>
-                  <span>Entry plan</span>
+                  <span>Commercial contracts</span>
+                  <span>Partner relationships</span>
                 </div>
                 <div className="stage-card-link-action">
                   <span>Explore Details</span>
@@ -822,16 +811,12 @@ export default function Services() {
                     <path d="M4,12 L14,20 M60,12 L50,20 M4,52 L14,44 M60,52 L50,44" />
                   </svg>
                 </div>
-                <h3>M&amp;A and Strategic Alliances</h3>
-                <p>
-                  Deal-making across borders: finding acquisition targets and alliance partners, and connecting
-                  emerging-market capital with opportunities.
-                </p>
+                <h3>M&amp;A Advisory</h3>
+                <p>Support with identifying, structuring and executing mergers and acquisitions.</p>
                 <div className="tags">
-                  <span>Acquisitions</span>
-                  <span>Joint ventures</span>
-                  <span>Partner search</span>
-                  <span>Capital</span>
+                  <span>Target identification</span>
+                  <span>Structuring</span>
+                  <span>Execution</span>
                 </div>
                 <div className="stage-card-link-action">
                   <span>Explore Details</span>
@@ -849,17 +834,13 @@ export default function Services() {
                     <path d="M24,22 V8 L36,12 L24,16" />
                   </svg>
                 </div>
-                <h3>Contract Management &amp; Operations</h3>
+                <h3>Deep-Tech Use Cases &amp; Pilots</h3>
                 <p>
-                  Country management for companies entering a new geography. We act as your local team, managing
-                  operations, sales, marketing, logistics, talent acquisition and regulatory compliance.
+                  Defining use cases for new technologies, then setting up and running pilots with local partners.
                 </p>
                 <div className="tags">
-                  <span>Local operations</span>
-                  <span>Sales and marketing</span>
-                  <span>Logistics</span>
-                  <span>Talent</span>
-                  <span>Compliance</span>
+                  <span>Use-case design</span>
+                  <span>Local pilots</span>
                 </div>
                 <div className="stage-card-link-action">
                   <span>Explore Details</span>
@@ -877,14 +858,79 @@ export default function Services() {
                     <path d="M16,38 L20,54 H26 L23,40" />
                   </svg>
                 </div>
-                <h3>Digital Marketing &amp; Growth</h3>
-                <p>
-                  Building your brand’s visibility and demand in the new market, so local customers can find you from
-                  day one.
-                </p>
+                <h3>Growth &amp; Scaling</h3>
+                <p>Scaling up operations after a successful pilot or market entry.</p>
                 <div className="tags">
-                  <span>Local visibility</span>
-                  <span>Lead generation</span>
+                  <span>Scale-up</span>
+                  <span>Operations</span>
+                </div>
+                <div className="stage-card-link-action">
+                  <span>Explore Details</span>
+                  <span aria-hidden="true">→</span>
+                </div>
+              </Link>
+
+              {/* Capability 07 */}
+              <Link to="/contact-us" className="stage-card">
+                <div className="stage-card-top">
+                  <span className="service-badge">Capital Raising</span>
+                  <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M10,54 H54" />
+                    <rect x="14" y="40" width="8" height="14" />
+                    <rect x="28" y="30" width="8" height="24" />
+                    <rect x="42" y="18" width="8" height="36" />
+                    <path d="M12,30 L26,18 L36,24 L52,8 M44,8 H52 V16" />
+                  </svg>
+                </div>
+                <h3>Funding Advisory</h3>
+                <p>Fundraising support, including investor outreach and business plan development.</p>
+                <div className="tags">
+                  <span>Investor outreach</span>
+                  <span>Business plans</span>
+                </div>
+                <div className="stage-card-link-action">
+                  <span>Discuss Funding</span>
+                  <span aria-hidden="true">→</span>
+                </div>
+              </Link>
+
+              {/* Capability 08 */}
+              <Link to="/services/digital-marketing" className="stage-card">
+                <div className="stage-card-top">
+                  <span className="service-badge">Latin America</span>
+                  <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="22" />
+                    <path d="M10,32 H54 M32,10 C22,22 22,42 32,54 M32,10 C42,22 42,42 32,54" />
+                  </svg>
+                </div>
+                <h3>Digital Marketing Support in Latin America</h3>
+                <p>Digital marketing support in Latin America.</p>
+                <div className="tags">
+                  <span>Regional marketing</span>
+                  <span>Digital growth</span>
+                </div>
+                <div className="stage-card-link-action">
+                  <span>Explore Details</span>
+                  <span aria-hidden="true">→</span>
+                </div>
+              </Link>
+
+              {/* Secondary/on-request service */}
+              <Link to="/services/strategy-consulting" className="stage-card">
+                <div className="stage-card-top">
+                  <span className="service-badge">On request</span>
+                  <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="28" cy="36" r="20" />
+                    <circle cx="28" cy="36" r="12" />
+                    <circle cx="28" cy="36" r="4" />
+                    <path d="M28,36 L54,10 M46,10 H54 V18" />
+                  </svg>
+                </div>
+                <h3>Strategy Consulting</h3>
+                <p>Available as a secondary or on-request service for tailored international growth strategy.</p>
+                <div className="tags">
+                  <span>Secondary service</span>
+                  <span>On request</span>
                 </div>
                 <div className="stage-card-link-action">
                   <span>Explore Details</span>
@@ -969,9 +1015,10 @@ export default function Services() {
               </a>
             </div>
             <ul className="contact-offices">
-              <li>Chennai, India</li>
+              <li>Trichy, India</li>
               <li>São Paulo, Brazil</li>
-              <li>Mexico City, Mexico</li>
+              <li>Mérida, Mexico</li>
+              <li>Querétaro, Mexico</li>
               <li>Silicon Valley, USA</li>
             </ul>
           </div>
@@ -1020,9 +1067,10 @@ export default function Services() {
             <div>
               <h4>{home.permOffices}</h4>
               <ul>
-                <li>Chennai, India</li>
+                <li>Trichy, India</li>
                 <li>São Paulo, Brazil</li>
-                <li>Mexico City, Mexico</li>
+                <li>Mérida, Mexico</li>
+                <li>Querétaro, Mexico</li>
                 <li>Silicon Valley, USA</li>
               </ul>
             </div>

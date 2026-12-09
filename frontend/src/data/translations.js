@@ -70,9 +70,9 @@ export const homeCopy = {
     heroTitle2: "your international",
     heroTitle3: "growth",
     heroLede:
-      "The Jai Group is a Global Management Consulting Firm in India that provides Business, Strategy and Boutique Consulting for companies across various sectors.",
+      "The Jai Group is a professional services firm providing consulting, contract management and M&A advisory.",
     ctaContact: "Contact Us",
-    ctaJourney: "India to Latin America",
+    ctaJourney: "India → Latin America & United States",
     whereToGrow: "Where do you want to grow?",
     southAmerica: "South America",
     centralAmericaCarib: "Central America & Caribbean",
@@ -86,7 +86,7 @@ export const homeCopy = {
     loadingMap: "Loading map…",
     stats: [
       { num: "~20", label: "years in market entry, deal-making and international operations" },
-      { num: "4", label: "Permanent Offices: Chennai, São Paulo, Mexico City, Silicon Valley" },
+      { num: "5", label: "Permanent Offices: Trichy, São Paulo, Mérida, Querétaro, Silicon Valley" },
       { num: "5", label: "Partner Network regions: South America, Central America, Caribbean, Turkey, South Africa" },
       { num: "3", label: "Latin American, US and Indian client bases" },
     ],
@@ -94,42 +94,63 @@ export const homeCopy = {
     capabilitiesKicker: "How We Help Companies",
     capabilitiesTitle: "Capabilities built around cross-border expansion.",
     capabilitiesSubtitle:
-      "Five ways we help clients enter new geographies, build alliances and manage ongoing operations.",
+      "Eight core services supporting market exploration, entry, operations and growth across the India–Latin America and India → United States corridors.",
     services: [
       {
         num: "01",
-        title: "Market Entry & Setup",
-        subtitle: "Strategy Consulting",
-        tag: "Opportunity Scan",
-        desc: "We analyze and prioritize new market opportunities, guide immersive visits, synthesize findings and run deep-dive studies for robust market entry.",
+        title: "Workshops",
+        subtitle: "Market Intelligence",
+        tag: "In-person",
+        desc: "In-person, interactive market-intelligence workshops for companies exploring a new market.",
       },
       {
         num: "02",
-        title: "M&A and Strategic Alliances",
-        subtitle: "Cross-Border Deals",
-        tag: "Strategic Alliances",
-        desc: "Deal-making across borders: identifying acquisition targets and alliance partners, and connecting emerging-market capital with high-potential opportunities.",
+        title: "Guided Visits",
+        subtitle: "First-hand Market View",
+        tag: "Accompanied Visits",
+        desc: "Accompanied visits to countries such as Mexico and Brazil for top management weighing an investment, with meetings arranged for direct insight into the market.",
       },
       {
         num: "03",
         title: "Contract Management",
-        subtitle: "Local Operations",
-        tag: "Country Management",
-        desc: "Country management for clients entering a new geography: we run local operations, sales, marketing, logistics, talent acquisition and regulatory compliance.",
+        subtitle: "Partner and Contract Operations",
+        tag: "Local Management",
+        desc: "Managing commercial contracts and partner relationships in the target market.",
       },
       {
         num: "04",
-        title: "Digital Marketing",
-        subtitle: "Demand Generation",
-        tag: "Market Visibility",
-        desc: "Building your brand’s visibility and demand in the new market, ensuring local customers and distribution channel partners can find and trust you from day one.",
+        title: "M&A Advisory",
+        subtitle: "Cross-Border Deals",
+        tag: "Transaction Support",
+        desc: "Support with identifying, structuring and executing mergers and acquisitions.",
       },
       {
         num: "05",
-        title: "Emerging Markets",
-        subtitle: "Opportunity Scan",
-        tag: "Feasibility Analysis",
-        desc: "A structured scan of emerging markets to identify where your products, services or capital have the highest probability of success before you invest.",
+        title: "Deep-Tech Use Cases & Pilots",
+        subtitle: "Technology Validation",
+        tag: "Local Pilots",
+        desc: "Defining use cases for new technologies, then setting up and running pilots with local partners.",
+      },
+      {
+        num: "06",
+        title: "Growth & Scaling",
+        subtitle: "Market Expansion",
+        tag: "Scale-up",
+        desc: "Scaling up operations after a successful pilot or market entry.",
+      },
+      {
+        num: "07",
+        title: "Funding Advisory",
+        subtitle: "Capital Raising",
+        tag: "Investor Outreach",
+        desc: "Fundraising support, including investor outreach and business plan development.",
+      },
+      {
+        num: "08",
+        title: "Digital Marketing Support",
+        subtitle: "Latin America",
+        tag: "Market Visibility",
+        desc: "Digital marketing support in Latin America.",
       },
     ],
     kolamKicker: "Guiding Principle",
@@ -164,12 +185,12 @@ export const homeCopy = {
       "A lot of our work supports Indian companies exploring Latin American markets. Some of our work also involves Brazilian companies looking to establish a presence in India.",
     indiaHeading: "India: Ancient Continuity, Emerging Powerhouse",
     indiaDesc:
-      "The Jai Group operates from the south Indian city of Chennai, the hub for automotive, information technology and manufacturing, with a great continuity of tradition.",
-    indiaSubHeading: "Chennai: Strategic Gateway",
+      "The Jai Group operates from Trichy, India, with strong links across automotive, information technology and manufacturing.",
+    indiaSubHeading: "Trichy: Strategic Gateway",
     indiaSubDesc:
       "Our India operations anchor cross-border market entry, strategic alliances, sourcing, and outbound expansion across the Latin American corridor.",
     latamHeading: "Latin America, Central America & the Caribbean",
-    latamPlace: "São Paulo · Mexico City · Partner Network",
+    latamPlace: "São Paulo · Mérida · Querétaro · Partner Network",
     latamDesc:
       "Our Brazil office in São Paulo anchors our Latin American work, helping Indian and US companies explore the region and set up base.",
     latamSubHeading: "Mexico: A Manufacturing Powerhouse",
@@ -186,7 +207,7 @@ export const homeCopy = {
       },
       {
         quote:
-          "Their bilingual team in São Paulo and Chennai bridged every cultural and commercial gap. They don't just advise; they execute hands-on.",
+          "Their bilingual team in São Paulo and Trichy bridged every cultural and commercial gap. They don't just advise; they execute hands-on.",
         author: "Chief Executive Officer",
         company: "Brazilian Agrochemical Multinational",
       },
@@ -203,7 +224,7 @@ export const homeCopy = {
     heroTitle2: "seu crescimento",
     heroTitle3: "internacional",
     heroLede:
-      "O Jai Group é uma consultoria de gestão global sediada na Índia e nas Américas, especializada em estratégia, expansão de mercado e assessoria boutique para empresas em diversos setores.",
+      "O Jai Group é uma empresa de serviços profissionais que oferece consultoria, gestão de contratos e assessoria em fusões e aquisições.",
     ctaContact: "Fale Conosco",
     ctaJourney: "Índia para a América Latina",
     whereToGrow: "Onde você deseja crescer?",
@@ -219,7 +240,7 @@ export const homeCopy = {
     loadingMap: "Carregando mapa…",
     stats: [
       { num: "~20", label: "anos em entrada no mercado, negociações e operações internacionais" },
-      { num: "4", label: "Escritórios Permanentes: Chennai, São Paulo, Cidade do México, Vale do Silício" },
+      { num: "5", label: "Escritórios Permanentes: Trichy, São Paulo, Mérida, Querétaro, Vale do Silício" },
       { num: "5", label: "Regiões da Rede: América do Sul, América Central, Caribe, Turquia, África do Sul" },
       { num: "3", label: "Bases de clientes na América Latina, EUA e Índia" },
     ],
@@ -297,8 +318,8 @@ export const homeCopy = {
       "Grande parte do nosso trabalho apoia empresas indianas expandindo para a América Latina, assim como empresas brasileiras que buscam atuação na Índia.",
     indiaHeading: "Índia: Continuidade Milenar, Potência Emergente",
     indiaDesc:
-      "O Jai Group atua a partir de Chennai, o centro de manufatura, tecnologia e automotivo do sul da Índia, com forte tradição e inovação.",
-    indiaSubHeading: "Chennai: Portal Estratégico",
+      "O Jai Group atua a partir de Trichy, na Índia, com fortes vínculos nos setores automotivo, tecnológico e industrial.",
+    indiaSubHeading: "Trichy: Portal Estratégico",
     indiaSubDesc:
       "Nossa base indiana lidera a entrada de mercado, alianças estratégicas, sourcing e expansão para o corredor latino-americano.",
     latamHeading: "América Latina, América Central e Caribe",
@@ -319,7 +340,7 @@ export const homeCopy = {
       },
       {
         quote:
-          "Sua equipe bilíngue em São Paulo e Chennai eliminou todas as barreiras culturais e comerciais. Eles não apenas aconselham, eles executam na prática.",
+          "Sua equipe bilíngue em São Paulo e Trichy eliminou todas as barreiras culturais e comerciais. Eles não apenas aconselham, eles executam na prática.",
         author: "Diretor Executivo (CEO)",
         company: "Multinacional Brasileira do Setor Agroquímico",
       },
@@ -336,7 +357,7 @@ export const homeCopy = {
     heroTitle2: "su crecimiento",
     heroTitle3: "internacional",
     heroLede:
-      "The Jai Group es una firma global de consultoría de gestión en la India y las Américas que brinda asesoría de negocios, estrategia y boutique para empresas en diversos sectores.",
+      "The Jai Group es una empresa de servicios profesionales que ofrece consultoría, gestión de contratos y asesoría en fusiones y adquisiciones.",
     ctaContact: "Contáctenos",
     ctaJourney: "India a América Latina",
     whereToGrow: "¿Dónde desea crecer?",
@@ -352,7 +373,7 @@ export const homeCopy = {
     loadingMap: "Cargando mapa…",
     stats: [
       { num: "~20", label: "años en ingreso a mercados, acuerdos y operaciones internacionales" },
-      { num: "4", label: "Oficinas Permanentes: Chennai, São Paulo, Ciudad de México, Silicon Valley" },
+      { num: "5", label: "Oficinas Permanentes: Trichy, São Paulo, Mérida, Querétaro, Silicon Valley" },
       { num: "5", label: "Regiones de Red de Socios: América del Sur, América Central, Caribe, Turquía, Sudáfrica" },
       { num: "3", label: "Bases de clientes en América Latina, EE. UU. e India" },
     ],
@@ -430,8 +451,8 @@ export const homeCopy = {
       "Gran parte de nuestro trabajo apoya a empresas indias que exploran mercados latinoamericanos, así como a firmas brasileñas e hispanas que buscan presencia en India.",
     indiaHeading: "India: Continuidad Histórica, Potencia Emergente",
     indiaDesc:
-      "The Jai Group opera desde Chennai, el epicentro industrial, tecnológico y automotriz del sur de India.",
-    indiaSubHeading: "Chennai: Puerta Estratégica",
+      "The Jai Group opera desde Trichy, India, con fuertes vínculos en los sectores automotriz, tecnológico y manufacturero.",
+    indiaSubHeading: "Trichy: Puerta Estratégica",
     indiaSubDesc:
       "Nuestras operaciones en India respaldan el ingreso al mercado, alianzas de fabricación y expansión hacia el corredor latinoamericano.",
     latamHeading: "América Latina, América Central y el Caribe",
@@ -452,7 +473,7 @@ export const homeCopy = {
       },
       {
         quote:
-          "Su equipo bilingüe en São Paulo y Chennai superó cualquier brecha cultural y comercial. No solo asesoran; ejecutan sobre el terreno.",
+          "Su equipo bilingüe en São Paulo y Trichy superó cualquier brecha cultural y comercial. No solo asesoran; ejecutan sobre el terreno.",
         author: "Director Ejecutivo (CEO)",
         company: "Multinacional Brasileña de Agroquímicos",
       },
@@ -472,13 +493,13 @@ export const aboutCopy = {
     crumbsHome: "Home",
     crumbsAbout: "About Us",
     kicker: "The Jai Group Story",
-    heading: "A boutique international growth advisory connecting high-potential markets.",
+    heading: "A professional services firm connecting high-potential markets.",
     intro: [
-      "The Jai Group is a boutique international growth advisory firm with a presence across the Americas and India. We help companies enter new markets, build strategic partnerships, and create sustainable international growth.",
+      "The Jai Group is a professional services firm providing consulting, contract management and M&A advisory across the Americas and India. We help companies enter new markets, build strategic partnerships, and create sustainable international growth.",
       "Combining market intelligence, global relationships, local expertise, and technology, we provide the capabilities businesses need to navigate new markets with greater speed, confidence, and efficiency. We work with companies of different sizes and across industries, helping them identify the right opportunities and develop practical strategies for international expansion.",
       "“The right market is only the beginning. The right strategy, relationships, and execution create the difference.”",
       "From market entry and business development to strategic partnerships, investments, and local execution, we help companies identify opportunities, minimize risk, and turn international ambitions into measurable results. Our approach combines strategic thinking with hands-on execution, enabling businesses to build a strong and sustainable presence in new markets.",
-      "With offices and teams in São Paulo, Mexico City, Silicon Valley, and Chennai, and an expanding presence across Latin America, The Jai Group connects businesses with the markets, resources, partners, and opportunities they need to grow globally.",
+      "With offices and teams in São Paulo, Mérida, Querétaro, Silicon Valley and Trichy, and an expanding presence across Latin America, The Jai Group connects businesses with the markets, resources, partners and opportunities they need to grow globally.",
     ],
     valuesTitle: "Our Values",
     valuesKicker: "What Guides Us",
@@ -510,13 +531,13 @@ export const aboutCopy = {
     crumbsHome: "Início",
     crumbsAbout: "Sobre Nós",
     kicker: "A História do Jai Group",
-    heading: "Uma consultoria boutique de crescimento internacional conectando mercados de alto potencial.",
+    heading: "Uma empresa de serviços profissionais conectando mercados de alto potencial.",
     intro: [
-      "O Jai Group é uma consultoria boutique de crescimento internacional com presença nas Américas e na Índia. Ajudamos empresas a entrar em novos mercados, construir parcerias estratégicas e criar um crescimento internacional sustentável.",
+      "O Jai Group é uma empresa de serviços profissionais que oferece consultoria, gestão de contratos e assessoria em fusões e aquisições nas Américas e na Índia. Ajudamos empresas a entrar em novos mercados, construir parcerias estratégicas e criar um crescimento internacional sustentável.",
       "Combinando inteligência de mercado, relacionamentos globais, experiência local e tecnologia, fornecemos os recursos necessários para navegar em novos mercados com mais velocidade, confiança e eficiência. Trabalhamos com empresas de diferentes portes e setores, ajudando-as a identificar as oportunidades certas e a desenvolver estratégias práticas de expansão internacional.",
       "“O mercado certo é apenas o começo. A estratégia, os relacionamentos e a execução certos fazem a diferença.”",
       "Desde a entrada no mercado e desenvolvimento de negócios até parcerias estratégicas, investimentos e execução local, ajudamos as empresas a identificar oportunidades, minimizar riscos e transformar ambições internacionais em resultados mensuráveis.",
-      "Com escritórios e equipes em São Paulo, Cidade do México, Vale do Silício e Chennai, e uma presença em expansão em toda a América Latina, o Jai Group conecta empresas com os mercados, recursos, parceiros e oportunidades necessários para crescer globalmente.",
+      "Com escritórios e equipes em São Paulo, Mérida, Querétaro, Vale do Silício e Trichy, e uma presença em expansão em toda a América Latina, o Jai Group conecta empresas com os mercados, recursos, parceiros e oportunidades necessários para crescer globalmente.",
     ],
     valuesTitle: "Nossos Valores",
     valuesKicker: "O Que Nos Guia",
@@ -548,13 +569,13 @@ export const aboutCopy = {
     crumbsHome: "Inicio",
     crumbsAbout: "Sobre Nosotros",
     kicker: "La Historia de The Jai Group",
-    heading: "Una asesoría boutique de crecimiento internacional que conecta mercados de alto potencial.",
+    heading: "Una empresa de servicios profesionales que conecta mercados de alto potencial.",
     intro: [
-      "The Jai Group es una firma boutique internacional de asesoría de crecimiento con presencia en las Américas e India. Ayudamos a las empresas a ingresar a nuevos mercados, construir asociaciones estratégicas y crear un crecimiento internacional sostenible.",
+      "The Jai Group es una empresa de servicios profesionales que ofrece consultoría, gestión de contratos y asesoría en fusiones y adquisiciones en las Américas e India. Ayudamos a las empresas a ingresar a nuevos mercados, construir asociaciones estratégicas y crear un crecimiento internacional sostenible.",
       "Combinando inteligencia de mercado, relaciones globales, experiencia local y tecnología, brindamos las capacidades que las empresas necesitan para navegar nuevos mercados con mayor velocidad, confianza y eficiencia.",
       "“El mercado correcto es sólo el comienzo. La estrategia, las relaciones y la ejecución correctas marcan la diferencia.”",
       "Desde la entrada al mercado y el desarrollo comercial hasta asociaciones estratégicas, inversiones y ejecución local, ayudamos a las empresas a identificar oportunidades, minimizar riesgos y transformar ambiciones internacionales en resultados tangibles.",
-      "Con oficinas y equipos en São Paulo, Ciudad de México, Silicon Valley y Chennai, y una presencia en expansión en toda América Latina, The Jai Group conecta a las empresas con los mercados, recursos, socios y oportunidades que necesitan para crecer globalmente.",
+      "Con oficinas y equipos en São Paulo, Mérida, Querétaro, Silicon Valley y Trichy, y una presencia en expansión en toda América Latina, The Jai Group conecta a las empresas con los mercados, recursos, socios y oportunidades que necesitan para crecer globalmente.",
     ],
     valuesTitle: "Nuestros Valores",
     valuesKicker: "Lo Que Nos Guía",
@@ -607,7 +628,7 @@ export const presenceCopy = {
       "Our connections, vetted advisors, and market presence extend across South America (Colombia, Chile, Peru, Argentina), Central America & the Caribbean, Turkey, and South Africa.",
     ctaHeading: "Ready to Connect with Our Cross-Border Teams?",
     ctaSub:
-      "Schedule a conversation with our local partners in São Paulo, Chennai, Mexico City, or Silicon Valley.",
+      "Schedule a conversation with our local partners in São Paulo, Trichy, Mérida, Querétaro, or Silicon Valley.",
     ctaButton: "Contact Our Regional Team",
     brazilHeading: "São Paulo: The Origins of the Jai Group Franchise",
     brazilP1:
@@ -628,7 +649,7 @@ export const presenceCopy = {
     indiaP1:
       "India is a global powerhouse of information technology, pharmaceutical manufacturing, automotive engineering, and consumer scale.",
     indiaP2:
-      "The Jai Group operates from Chennai, the industrial hub for automotive, technology, and engineering, anchoring outbound trade into Latin America.",
+      "The Jai Group operates from Trichy, India, anchoring outbound trade into Latin America.",
   },
   pt: {
     banner: "Nossa Presença",
@@ -653,7 +674,7 @@ export const presenceCopy = {
       "Nossas conexões, consultores credenciados e presença cobrem a América do Sul (Colômbia, Chile, Peru, Argentina), América Central e Caribe, Turquia e África do Sul.",
     ctaHeading: "Pronto para Conectar sua Empresa aos Nossos Polos?",
     ctaSub:
-      "Agende uma reunião estratégica com nossos sócios em São Paulo, Chennai, Cidade do México ou Vale do Silício.",
+      "Agende uma reunião estratégica com nossos sócios em São Paulo, Trichy, Mérida, Querétaro ou Vale do Silício.",
     ctaButton: "Falar com a Equipe Regional",
     brazilHeading: "São Paulo: As Origens da Franquia Jai Group",
     brazilP1:
@@ -674,7 +695,7 @@ export const presenceCopy = {
     indiaP1:
       "A Índia desponta como uma das três maiores economias globais, destacando-se em tecnologia da informação, manufatura farmacêutica e engenharia.",
     indiaP2:
-      "Operamos a partir de Chennai, o polo industrial e automotivo do sul da Índia, conectando empresas ao corredor latino-americano.",
+      "Operamos a partir de Trichy, na Índia, conectando empresas ao corredor latino-americano.",
   },
   es: {
     banner: "Nuestra Presencia",
@@ -699,7 +720,7 @@ export const presenceCopy = {
       "Nuestras alianzas y presencia se extienden por América del Sur (Colombia, Chile, Perú, Argentina), América Central y el Caribe, Turquía y Sudáfrica.",
     ctaHeading: "¿Listo para Conectar con Nuestros Equipos Transfronterizos?",
     ctaSub:
-      "Programe una reunión de trabajo con nuestros socios en São Paulo, Chennai, Ciudad de México o Silicon Valley.",
+      "Programe una reunión de trabajo con nuestros socios en São Paulo, Trichy, Mérida, Querétaro o Silicon Valley.",
     ctaButton: "Contactar al Equipo Regional",
     brazilHeading: "São Paulo: El Origen de The Jai Group",
     brazilP1:
@@ -720,7 +741,7 @@ export const presenceCopy = {
     indiaP1:
       "India se proyecta como una de las mayores economías del siglo XXI, liderando en software, ciencias biológicas e ingeniería avanzada.",
     indiaP2:
-      "Operamos desde Chennai, el núcleo manufacturero del sur indio, facilitando alianzas con América Latina.",
+      "Operamos desde Trichy, India, facilitando alianzas con América Latina.",
   },
 };
 

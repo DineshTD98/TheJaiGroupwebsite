@@ -11,11 +11,11 @@ export default function LanguageSelector({ className = "flags" }) {
       country: "Global (English)",
       flagSvg: (
         <svg viewBox="0 0 60 60" aria-hidden="true">
-          <rect width="60" height="60" fill="#012169" />
-          <path d="M0 0L60 60M60 0L0 60" stroke="#fff" strokeWidth="12" />
-          <path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" strokeWidth="5" />
-          <path d="M30 0V60M0 30H60" stroke="#fff" strokeWidth="18" />
-          <path d="M30 0V60M0 30H60" stroke="#C8102E" strokeWidth="10" />
+          <rect width="60" height="60" fill="#fff" />
+          {[0, 4.615, 9.23, 13.845, 18.46, 23.075, 27.69, 32.305, 36.92, 41.535, 46.15, 50.765, 55.38].filter((_, i) => i % 2 === 0).map((y) => (
+            <rect key={y} y={y} width="60" height="4.615" fill="#B22234" />
+          ))}
+          <rect width="24" height="32.305" fill="#3C3B6E" />
         </svg>
       ),
     },
