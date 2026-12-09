@@ -57,7 +57,7 @@ const PHASES = [
   },
   {
     phase: "Phase 04",
-    title: "Structuring Partnerships & Deal Closure",
+    title: "Transaction Structuring & Deal Closure",
     items: [
       {
         heading: "Negotiation Strategy & Execution:",
@@ -88,16 +88,15 @@ export default function StrategicAlliancesDetail() {
             <span className="sep">/</span>
             <Link to="/services">Services</Link>
             <span className="sep">/</span>
-            <span className="active">M&amp;A and Strategic Alliances</span>
+            <span className="active">M&amp;A Advisory</span>
           </nav>
 
           <span className="detail-badge">Cross-Border Deals</span>
 
-          <h1>M&amp;A and Strategic Alliances</h1>
+          <h1>M&amp;A Advisory</h1>
 
           <p className="detail-hero-lede">
-            Deal-making across borders: identifying acquisition targets, structuring joint ventures,
-            and aligning emerging-market capital with high-impact global opportunities.
+            Support with identifying, structuring and executing mergers and acquisitions across borders.
           </p>
 
           <div className="detail-hero-actions">
@@ -116,11 +115,11 @@ export default function StrategicAlliancesDetail() {
         <div className="wrap meta-grid">
           <div className="meta-item">
             <h4>Mandate Types</h4>
-            <p>Buy-Side &amp; Strategic Alliances</p>
+            <p>Buy-Side and Select Sell-Side M&amp;A</p>
           </div>
           <div className="meta-item">
             <h4>Approach</h4>
-            <p>Client-Focused, Not Deal-Driven</p>
+            <p>Client-Focused Transaction Support</p>
           </div>
           <div className="meta-item">
             <h4>Full Lifecycle</h4>
@@ -162,7 +161,7 @@ export default function StrategicAlliancesDetail() {
           </div>
 
           <div className="corridors-bar">
-            <span className="label">Capabilities:</span>
+            <span className="label">M&amp;A Capabilities:</span>
             <span className="pill">Acquisition Target Sourcing</span>
             <span className="pill">Joint Ventures</span>
             <span className="pill">Master Distribution Partners</span>
@@ -221,19 +220,19 @@ export default function StrategicAlliancesDetail() {
       {/* Call to Action */}
       <section className="cta-sec">
         <div className="wrap cta-box">
-          <h2>Looking for Acquisition Targets or Strategic Partners?</h2>
+          <h2>Looking for M&amp;A Advisory Support?</h2>
           <p>
             Connect with our M&amp;A team in São Paulo, Trichy, Mérida, Querétaro, or Silicon Valley for a confidential
             briefing on target availability and corridor dynamics.
           </p>
           <a href="mailto:info@thejaigroup.com" className="btn btn-primary">
-            Initiate a M&amp;A Mandate Discussion
+            Discuss an M&amp;A Advisory Mandate
           </a>
         </div>
       </section>
 
       {/* Other Services Section */}
-      <OtherServicesGrid currentId="strategic-alliances" />
+      <OtherServicesGrid currentId="ma-advisory" />
     </ServiceLayout>
   );
 }

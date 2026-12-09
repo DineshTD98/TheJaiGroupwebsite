@@ -63,13 +63,13 @@ export default function StrategyConsultingDetail() {
             <span className="active">Strategy Consulting</span>
           </nav>
 
-          <span className="detail-badge">Strategy &amp; Advisory</span>
+          <span className="detail-badge">Strategy Consulting · On Request</span>
 
           <h1>Strategy Consulting: Value Architecture</h1>
 
           <p className="detail-hero-lede">
-            Maximizing returns while minimizing cross-border risks through proprietary value architecture,
-            tailored go-to-market strategies, and an overarching internationalization vision.
+            Available as a secondary, on-request service, supporting tailored value architecture, go-to-market
+            planning, and international growth decisions.
           </p>
 
           <div className="detail-hero-actions">

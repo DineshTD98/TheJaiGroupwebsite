@@ -15,6 +15,7 @@ import MarketEntryDetail from "./pages/MarketEntryDetail.jsx";
 import StrategicAlliancesDetail from "./pages/StrategicAlliancesDetail.jsx";
 import ContractManagementDetail from "./pages/ContractManagementDetail.jsx";
 import DigitalMarketingDetail from "./pages/DigitalMarketingDetail.jsx";
+import ServiceOfferingDetail from "./pages/ServiceOfferingDetail.jsx";
 
 export default function App() {
   return (
@@ -81,6 +82,7 @@ export default function App() {
           {/* Capability 04: M&A and Strategic Alliances */}
           <Route path="/services/strategic-alliances" element={<StrategicAlliancesDetail />} />
           <Route path="/services/strategic-alliances/" element={<StrategicAlliancesDetail />} />
+          <Route path="/services/ma-advisory" element={<StrategicAlliancesDetail />} />
           <Route path="/strategic-alliances" element={<StrategicAlliancesDetail />} />
           <Route path="/strategic-alliances/" element={<StrategicAlliancesDetail />} />
 
@@ -95,6 +97,7 @@ export default function App() {
           <Route path="/services/digital-marketing/" element={<DigitalMarketingDetail />} />
           <Route path="/digital-marketing" element={<DigitalMarketingDetail />} />
           <Route path="/digital-marketing/" element={<DigitalMarketingDetail />} />
+          <Route path="/services/:offeringId" element={<ServiceOfferingDetail />} />
 
           {/* Localized Prefixes (/pt, /pt-br, /es) */}
           <Route path="/pt" element={<Home />} />

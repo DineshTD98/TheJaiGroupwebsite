@@ -732,9 +732,9 @@ export default function Services() {
 
             <div className="services-stages-grid">
               {/* Capability 03 */}
-              <Link to="/services/market-entry" className="stage-card">
+              <Link to="/services/contract-management" className="stage-card">
                 <div className="stage-card-top">
-                  <span className="service-badge">Market Entry</span>
+                  <span className="service-badge">Commercial Contracts</span>
                   <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">
                     <path d="M30,8 H54 V56 H30" />
                     <path d="M8,32 H40 M30,22 L40,32 L30,42" />
@@ -754,7 +754,7 @@ export default function Services() {
               </Link>
 
               {/* Capability 04 */}
-              <Link to="/services/strategic-alliances" className="stage-card">
+              <Link to="/services/ma-advisory" className="stage-card">
                 <div className="stage-card-top">
                   <span className="service-badge">Cross-Border Deals</span>
                   <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">
@@ -777,9 +777,9 @@ export default function Services() {
               </Link>
 
               {/* Capability 05 */}
-              <Link to="/services/contract-management" className="stage-card">
+              <Link to="/services/deep-tech-pilots" className="stage-card">
                 <div className="stage-card-top">
-                  <span className="service-badge">Local Operations</span>
+                  <span className="service-badge">Technology Pilots</span>
                   <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">
                     <path d="M8,56 H56 M14,56 V22 H34 V56 M34,30 H50 V56" />
                     <path d="M20,30 H28 M20,38 H28 M20,46 H28 M40,38 H44 M40,46 H44" />
@@ -801,9 +801,9 @@ export default function Services() {
               </Link>
 
               {/* Capability 06 */}
-              <Link to="/services/digital-marketing" className="stage-card">
+              <Link to="/services/growth-scaling" className="stage-card">
                 <div className="stage-card-top">
-                  <span className="service-badge">Demand Generation</span>
+                  <span className="service-badge">Growth &amp; Scaling</span>
                   <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">
                     <path d="M8,26 V38 H16 L36,50 V14 L16,26 Z" />
                     <path d="M44,24 C48,28 48,36 44,40 M50,18 C58,26 58,38 50,46" />
@@ -823,7 +823,7 @@ export default function Services() {
               </Link>
 
               {/* Capability 07 */}
-              <Link to="/contact-us" className="stage-card">
+              <Link to="/services/funding-advisory" className="stage-card">
                 <div className="stage-card-top">
                   <span className="service-badge">Capital Raising</span>
                   <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">
@@ -841,7 +841,7 @@ export default function Services() {
                   <span>Business plans</span>
                 </div>
                 <div className="stage-card-link-action">
-                  <span>Discuss Funding</span>
+                  <span>Explore Details</span>
                   <span aria-hidden="true">→</span>
                 </div>
               </Link>
@@ -891,7 +891,7 @@ export default function Services() {
               </Link>
 
               {/* Workshops */}
-              <Link to="/services/emerging-markets" className="stage-card">
+              <Link to="/services/workshops" className="stage-card">
                 <div className="stage-card-top">
                   <span className="service-badge">Market Intelligence</span>
                   <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">
@@ -913,7 +913,7 @@ export default function Services() {
               </Link>
 
               {/* Guided Visits */}
-              <Link to="/services/strategy-consulting" className="stage-card">
+              <Link to="/services/guided-visits" className="stage-card">
                 <div className="stage-card-top">
                   <span className="service-badge">Guided Visits</span>
                   <svg className="stage-icon" viewBox="0 0 64 64" aria-hidden="true">

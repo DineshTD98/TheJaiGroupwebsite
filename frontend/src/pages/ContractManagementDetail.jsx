@@ -7,50 +7,50 @@ import bannerImage from "../assets/iStock-637367232-1.jpg";
 const SERVICE_AREAS = [
   {
     num: "01",
-    title: "Sales and Marketing Execution",
-    badge: "Commercial",
-    lead: "We not only structure channels and appoint regional distributors, but also manage and oversee them daily.",
-    body: "In high-value B2B enterprise negotiations, our local senior directors double up as your on-site sales force, leading key customer meetings, managing localized pricing negotiations, and driving pipeline conversion on the ground.",
+    title: "Commercial Contract Coordination",
+    badge: "Contracts",
+    lead: "Keep commercial commitments, responsibilities, and delivery milestones clear in the target market.",
+    body: "We help coordinate contract obligations between your company and local partners, track key milestones, and surface issues that need timely attention.",
   },
   {
     num: "02",
-    title: "Local Operations & Logistics Management",
-    badge: "Operations",
-    lead: "From factory site selection to warehousing and logistics, ensuring day-to-day operations launch smoothly.",
-    body: "We assist client managers based at headquarters by providing dedicated in-country operational execution: identifying suitable warehouse and industrial sites, negotiating 3PL contracts, clearing customs bottlenecks, and setting up after-sales service centers.",
+    title: "Partner Relationship Management",
+    badge: "Relationships",
+    lead: "Maintain effective working relationships with distributors, suppliers, and other commercial partners.",
+    body: "We support regular partner communication, align expectations, and help coordinate decisions between your headquarters and local counterparties.",
   },
   {
     num: "03",
-    title: "Talent Acquisition & Team Building",
-    badge: "Talent",
-    lead: "Attracting quality executive talent in a distant, competitive market for an expanding global brand.",
-    body: "Hiring top performers in a foreign market without an established local brand footprint is notoriously challenging. Our regional reputation, established presence, and network of trusted executives help attract and inspire elite local professionals to join your team.",
+    title: "Performance and Compliance Tracking",
+    badge: "Oversight",
+    lead: "Monitor partner performance against agreed commercial terms and local requirements.",
+    body: "We help keep responsibilities, reporting, and relevant compliance obligations visible, escalating gaps and coordinating follow-up with the appropriate local specialists.",
   },
   {
     num: "04",
-    title: "Tax Structures, Accounting & Regulatory Oversight",
-    badge: "Governance",
-    lead: "Navigating complex local regulatory environments and tax regimes across emerging economies.",
-    body: "Regulations, import duties, and tax planning (such as Brazilian ICMS or Indian GST) are pivotal to protecting gross margins. We rigorously vet, select, and manage local accounting, tax, and legal professionals to ensure complete statutory compliance without overpaying.",
+    title: "Changes, Renewals, and Issue Resolution",
+    badge: "Continuity",
+    lead: "Prepare for contract changes and renewals before they disrupt commercial relationships.",
+    body: "We coordinate routine reviews, document follow-up actions, and help parties address operating issues early, involving legal counsel when specialist advice is required.",
   },
 ];
 
 const ADVANTAGES = [
   {
-    title: "A Multidisciplinary Firm, Not a Single Hire",
-    desc: "Single country managers are rarely both deeply analytical and creative, detail-oriented and visionary, operational and strategic. Hiring The Jai Group gives you access to a complete multi-skilled advisory team for the price of one manager.",
+    title: "A Clear Local Point of Coordination",
+    desc: "We keep communication moving between your team and local commercial partners, helping responsibilities and follow-up stay clear.",
   },
   {
-    title: "Immediate Operational Readiness",
-    desc: "Bypass the 6-12 month lag of setting up foreign legal entities, leasing commercial premises, and navigating statutory incorporation before generating a single dollar of sales revenue.",
+    title: "Consistent Contract Oversight",
+    desc: "Track milestones, obligations, and open issues throughout the commercial relationship rather than only at signing.",
   },
   {
-    title: "Bilingual & Bicultural Bridges",
-    desc: "Our directors operate seamlessly between headquarters culture and target territory business customs in English, Portuguese, Spanish, Hindi, and Tamil.",
+    title: "Local Relationship Context",
+    desc: "Understand local business practices and partner expectations while keeping your commercial objectives in view.",
   },
   {
-    title: "Pay-for-Performance Flexibility",
-    desc: "Scale your local commitment up or down as revenues materialize. Transition smoothly to a permanent internal subsidiary once scale is achieved.",
+    title: "Practical Follow-Through",
+    desc: "Coordinate timely responses, reviews, and escalations so issues can be addressed before they affect delivery.",
   },
 ];
 
@@ -70,18 +70,17 @@ export default function ContractManagementDetail() {
             <span className="active">Contract Management &amp; Operations</span>
           </nav>
 
-          <span className="detail-badge">Local Operating Partner</span>
+          <span className="detail-badge">Commercial Contracts &amp; Partnerships</span>
 
-          <h1>Contract Management &amp; Operations</h1>
+          <h1>Contract Management</h1>
 
           <p className="detail-hero-lede">
-            Acting as your dedicated in-country operating partner: managing sales, distribution channels,
-            logistics, talent recruitment, and regulatory compliance on the ground.
+            Managing commercial contracts and partner relationships in the target market, from day-to-day coordination to performance tracking and renewals.
           </p>
 
           <div className="detail-hero-actions">
             <a href="#operating-model" className="btn btn-primary">
-              The Firm As Country Manager
+              Contract and Partner Oversight
             </a>
             <a href="#core-areas" className="btn btn-ghost" style={{ background: "rgba(255,255,255,0.12)", color: "#fff", borderColor: "rgba(255,255,255,0.4)" }}>
               Core Functional Areas
@@ -94,12 +93,12 @@ export default function ContractManagementDetail() {
       <section className="meta-strip">
         <div className="wrap meta-grid">
           <div className="meta-item">
-            <h4>Operating Model</h4>
-            <p>Firm-as-a-Country-Manager</p>
+            <h4>Focus</h4>
+            <p>Commercial Contract Management</p>
           </div>
           <div className="meta-item">
-            <h4>Functional Scope</h4>
-            <p>Sales, Ops, Logistics &amp; Legal</p>
+            <h4>Relationships</h4>
+            <p>Local Commercial Partners</p>
           </div>
           <div className="meta-item">
             <h4>On-The-Ground Base</h4>
@@ -107,7 +106,7 @@ export default function ContractManagementDetail() {
           </div>
           <div className="meta-item">
             <h4>Client Value</h4>
-            <p>Immediate Local Operational Scale</p>
+            <p>Clearer Obligations and Follow-Through</p>
           </div>
         </div>
       </section>
@@ -115,29 +114,26 @@ export default function ContractManagementDetail() {
       {/* Intro Narrative Section */}
       <section className="section intro-sec" id="operating-model">
         <div className="wrap">
-          <p className="kicker">The Operating Dilemma</p>
+          <p className="kicker">Commercial Contract Management</p>
           <div className="intro-quote-box">
-            <h2>Solving the 'Chicken-or-Egg' dilemma of establishing foreign operations.</h2>
+            <h2>Keep local contracts and partner relationships on track.</h2>
             <p>
-              Because many of our clients are market challengers, they operate like start-ups in a new geography despite
-              being prominent leaders in their domestic market. Deciding whether to set up a full local presence is almost
-              always a chicken-or-egg problem: how do you justify expensive recruitment, overseas entity incorporation,
-              and multinational compliance before establishing proven revenue from the country?
+              Commercial agreements need active coordination after signing. We help companies manage responsibilities,
+              milestones, partner communication, and follow-up in the target market.
             </p>
           </div>
 
           <div className="intro-paras">
             <p>
-              The Jai Group offers an agile, battle-tested solution: <strong>You hire our company to become your local Country Manager.</strong>
+              Our team provides local coordination for commercial contracts and partner relationships.
             </p>
             <p>
-              Instead of relying on an isolated individual, you hire an entire firm. This unlocks immense advantages: how often
-              do executive teams wish their foreign managers possessed all the opposing qualities—analytical and creative,
-              detail-oriented and visionary, people-driven and task-oriented, deeply local yet intuitively aligned with corporate HQ?
+              We help keep both sides aligned on agreed terms and commercial objectives, coordinating communication between
+              your headquarters and local counterparties.
             </p>
             <p>
-              Hiring us makes those paradoxical demands logical. Not only are our managers well-rounded, but we deploy specialists
-              across sales, regulatory, supply chain, and talent functions to get the entire job done, while you pay for a single engagement.
+              When legal or regulatory advice is needed, we coordinate with the appropriate local specialists while keeping
+              routine contract administration and partner follow-up moving.
             </p>
           </div>
         </div>
@@ -148,9 +144,9 @@ export default function ContractManagementDetail() {
         <div className="wrap">
           <div className="steps-head">
             <p className="kicker">Functional Capabilities</p>
-            <h2>What We Manage as Your Local Country Operating Partner</h2>
+            <h2>What We Manage in the Target Market</h2>
             <p>
-              Four foundational operational pillars we handle in-market on your behalf:
+              Four practical areas of commercial contract and partner relationship management:
             </p>
           </div>
 
@@ -179,7 +175,7 @@ export default function ContractManagementDetail() {
         <div className="wrap">
           <div className="steps-head">
             <p className="kicker">Strategic Advantage</p>
-            <h2>Why Leading Corporates Hire The Jai Group As Country Manager</h2>
+            <h2>Why Work With The Jai Group on Local Contracts?</h2>
           </div>
 
           <div className="steps-grid" style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
@@ -196,13 +192,12 @@ export default function ContractManagementDetail() {
       {/* Call to Action */}
       <section className="cta-sec">
         <div className="wrap cta-box">
-          <h2>Need an Immediate On-The-Ground Team in Latin America or India?</h2>
+          <h2>Need Support Managing Local Contracts and Partners?</h2>
           <p>
-            Discover how The Jai Group can serve as your turnkey country operating team, managing operations,
-            sales pipelines, and compliance from day one.
+            Talk to our team about coordinating commercial contracts and partner relationships in your target market.
           </p>
           <a href="mailto:info@thejaigroup.com" className="btn btn-primary">
-            Discuss Country Management Engagement
+            Discuss Contract Management
           </a>
         </div>
       </section>

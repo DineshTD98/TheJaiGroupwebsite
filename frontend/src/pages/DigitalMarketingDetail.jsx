@@ -17,7 +17,7 @@ const MARKETING_PILLARS = [
     title: "Multi-Channel B2B & B2C Inbound Acquisition",
     badge: "Lead Generation",
     lead: "High-intent customer acquisition through localized digital campaigns across target regions.",
-    body: "We structure targeted performance advertising campaigns across Google Search, LinkedIn Ads, regional industry directories, and programmatic networks in Latin America, North America, and India to generate a steady stream of qualified inbound buyer inquiries.",
+    body: "We structure targeted performance advertising campaigns across Google Search, LinkedIn Ads, regional industry directories, and programmatic networks in Latin America to generate a steady stream of qualified inbound buyer inquiries.",
   },
   {
     num: "03",
@@ -31,7 +31,7 @@ const MARKETING_PILLARS = [
     title: "Conversion Architecture & Pipeline Enablement",
     badge: "Sales Alignment",
     lead: "Connecting digital interest directly into commercial conversations and qualified sales pipeline.",
-    body: "In emerging economies, sales cycles rely heavily on rapid direct communication (e.g., WhatsApp Business in Brazil, Mexico, and India). We implement CRM tracking, automated routing, and lead-scoring workflows that feed directly to your in-country sales team.",
+    body: "In Latin American markets, sales cycles often rely on rapid direct communication, including WhatsApp Business in Brazil and Mexico. We implement CRM tracking, automated routing, and lead-scoring workflows that feed directly to your local sales team.",
   },
 ];
 
@@ -40,7 +40,7 @@ export default function DigitalMarketingDetail() {
     <ServiceLayout currentService="digital-marketing">
       {/* Hero Banner */}
       <section className="detail-hero">
-        <img src={bannerImage} alt="Digital Marketing & Growth" className="detail-hero-bg" />
+        <img src={bannerImage} alt="Digital Marketing Support in Latin America" className="detail-hero-bg" />
         <div className="detail-hero-overlay" />
         <div className="wrap detail-hero-content">
           <nav className="detail-crumbs" aria-label="Breadcrumb">
@@ -48,16 +48,15 @@ export default function DigitalMarketingDetail() {
             <span className="sep">/</span>
             <Link to="/services">Services</Link>
             <span className="sep">/</span>
-            <span className="active">Digital Marketing &amp; Growth</span>
+            <span className="active">Digital Marketing Support in Latin America</span>
           </nav>
 
-          <span className="detail-badge">Demand Generation &amp; Growth</span>
+          <span className="detail-badge">Latin America</span>
 
-          <h1>Digital Marketing &amp; Growth</h1>
+          <h1>Digital Marketing Support in Latin America</h1>
 
           <p className="detail-hero-lede">
-            Building your brand's digital visibility and generating high-intent customer demand in new markets,
-            ensuring local decision-makers discover you from day one.
+            Build your brand's digital visibility and generate high-intent customer demand across Latin American markets.
           </p>
 
           <div className="detail-hero-actions">
@@ -80,11 +79,11 @@ export default function DigitalMarketingDetail() {
           </div>
           <div className="meta-item">
             <h4>Languages Supported</h4>
-            <p>English, Portuguese, Spanish</p>
+            <p>Portuguese and Spanish</p>
           </div>
           <div className="meta-item">
             <h4>Channels</h4>
-            <p>Search, LinkedIn, WhatsApp &amp; Media</p>
+            <p>Search, LinkedIn, WhatsApp &amp; Regional Media</p>
           </div>
           <div className="meta-item">
             <h4>Outcome</h4>
@@ -96,21 +95,21 @@ export default function DigitalMarketingDetail() {
       {/* Intro Narrative Section */}
       <section className="section intro-sec">
         <div className="wrap">
-          <p className="kicker">Demand Generation</p>
+          <p className="kicker">Digital Marketing in Latin America</p>
           <div className="intro-quote-box">
             <h2>Building regional visibility and pipeline before competitors react.</h2>
             <p>
-              Entering a foreign market requires immediate local credibility and customer awareness. We help brands
-              build a robust presence and capture high-intent inquiries from day one, adapting your digital strategy
-              to the distinct digital ecosystems and commercial habits of Latin America, India, and the United States.
+              Entering Latin American markets requires local credibility and customer awareness. We help brands
+              build a presence and capture high-intent inquiries by adapting digital strategy to regional platforms,
+              languages, and commercial habits.
             </p>
           </div>
 
           <div className="intro-paras">
             <p>
-              Traditional generic international marketing often wastes ad spend by overlooking local platform preferences,
-              regional search intent, and cultural trust cues. Our demand generation practice aligns directly with our market entry
-              and country management capabilities, giving you a full-funnel expansion engine that turns awareness into signed contracts.
+              Generic international marketing can overlook local platform preferences, search intent, and cultural trust cues.
+              Our regional support aligns campaigns, content, and lead follow-up with the way customers and partners discover
+              businesses across Latin America.
             </p>
           </div>
 
@@ -129,9 +128,9 @@ export default function DigitalMarketingDetail() {
         <div className="wrap">
           <div className="steps-head">
             <p className="kicker">Strategic Pillars</p>
-            <h2>Our Cross-Border Demand Generation Engine</h2>
+            <h2>Our Latin America Digital Marketing Support</h2>
             <p>
-              Four targeted capabilities that drive measurable inbound commercial interest in new territories:
+              Four targeted capabilities that drive measurable inbound commercial interest across Latin America:
             </p>
           </div>
 
