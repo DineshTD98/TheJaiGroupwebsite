@@ -7,12 +7,18 @@ import newsletterRoutes from "./routes/newsletterRoutes.js";
 
 export function createApp() {
   const app = express();
-  const allowedOrigins = (
-    process.env.FRONTEND_URL || "http://localhost:5173,http://127.0.0.1:5173"
-  )
-    .split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean);
+  // Production origins are always allowed so the live site works even if
+  // FRONTEND_URL is not set on the server.
+  const allowedOrigins = [
+    "https://thejaigroup.com",
+    "https://www.thejaigroup.com",
+    ...(
+      process.env.FRONTEND_URL || "http://localhost:5173,http://127.0.0.1:5173"
+    )
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+  ];
 
     app.use((req, res, next) => {
   console.log("INCOMING REQUEST:", req.method, req.url);
@@ -32,26 +38,24 @@ export function createApp() {
   );
   app.use(express.json({ limit: "16mb" }));
 
-  app.get("/api/health", (_req, res) => {
-  const connected = mongoose.connection.readyState === 1;
+  // The frontend calls axios with baseURL "/api" and paths like "/tjg/contact",
+  // so live requests arrive as /api/tjg/... (or /tjg/... if the MilesWeb proxy
+  // strips the /api prefix). Local dev (Vite proxy) uses /tjg/...
+  // Mount every route under all of these so each setup works.
+  const prefixes = ["/api/tjg", "/tjg", "/api"];
 
-  res.status(connected ? 200 : 503).json({
-    status: connected ? "ok" : "unavailable",
-    database: connected ? "connected" : "disconnected",
-  });
-});
-
-  app.get("/api/health", (_req, res) => {
-    const connected = mongoose.connection.readyState === 1;
-    res.status(connected ? 200 : 503).json({
-      status: connected ? "ok" : "unavailable",
-      database: connected ? "connected" : "disconnected",
+  for (const prefix of prefixes) {
+    app.get(`${prefix}/health`, (_req, res) => {
+      const connected = mongoose.connection.readyState === 1;
+      res.status(connected ? 200 : 503).json({
+        status: connected ? "ok" : "unavailable",
+        database: connected ? "connected" : "disconnected",
+      });
     });
-  });
-
-  app.use("/api/blogs", blogRoutes);
-  app.use("/api/contact", contactRoutes);
-  app.use("/api/newsletter", newsletterRoutes);
+    app.use(`${prefix}/blogs`, blogRoutes);
+    app.use(`${prefix}/contact`, contactRoutes);
+    app.use(`${prefix}/newsletter`, newsletterRoutes);
+  }
 
   app.use((_req, res) => {
     res.status(404).json({ message: "Route not found" });
